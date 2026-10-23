@@ -38,6 +38,14 @@ Then display the exercise's actual proof path using `cat` or `type`; do not subs
 - Result: objective achieved, evidence paths, and relevant cleanup.
 - Lessons: missed clue, failed assumption, and one change for the next practice run.
 
+## Report structure
+
+- **Introduction:** objectives, method, agreed scope, exclusions, and relevant constraints.
+- **Findings:** validated issues ordered by severity and business impact, with evidence, affected assets, reproduction steps, and actionable remediation.
+- **Appendices:** detailed scan output, long target lists, and supporting material that would interrupt the main narrative. Link each appendix item from the finding that uses it.
+
+Interpret scanner output in context: confirm applicability, exploitation prerequisites, likely business impact, and remediation. A scanner result alone is not a validated finding.
+
 ## Final review
 
 - [ ] Commands are in execution order and identify where they ran.

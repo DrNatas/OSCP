@@ -26,6 +26,10 @@ echo \$1 > custom.rule                          # append 1
 echo 'c' >> custom.rule                         # capitalize first
 hashcat -r custom.rule --stdout wordlist.txt    # preview
 
+# Hybrid attacks: append a digit mask to each word, or prepend a special character mask
+hashcat -m 13100 -a 6 hashes.kerberoast wordlist.txt ?d    # wordlist candidate followed by one digit
+hashcat -m 13100 -a 7 hashes.kerberoast ?s wordlist.txt    # one special character followed by a wordlist candidate
+
 # Identify hash type
 hashcat --identify --user <FILE>    # identify hash mode from file
 
@@ -33,6 +37,10 @@ hashcat --identify --user <FILE>    # identify hash mode from file
 openssl pkcs8 -in id_rsa -outform DER -out key.der -nocrypt    # convert OpenSSH key for cracking
 hashcat -m 16200 key.der /PATH/TO/WORDLIST                     # crack OpenSSH private key
 ```
+
+Hashcat records recovered pairs in its potfile; use `hashcat --show` to display recovered results for a hash file. Keep the potfile protected because it contains plaintext credentials; the default location depends on the OS and Hashcat configuration.
+
+Common Linux shadow hash prefixes include `$1$` (MD5-crypt), `$5$` (SHA-256-crypt), `$6$` (SHA-512-crypt), and `$2a$`/`$2b$`/`$2y$` (bcrypt variants). Use the prefix and installed tool's hash identification to choose the correct cracking mode.
 
 ## John
 
@@ -53,6 +61,8 @@ hydra <RHOST> -l <USERNAME> -P /PATH/TO/WORDLIST http-post-form "/admin.php:user
 hydra <RHOST> -l <USERNAME> -P /PATH/TO/WORDLIST http-post-form "/index.php:username=user&password=^PASS^:Login failed"     # brute force known HTTP user
 hydra -L users.txt -p <PASSWORD> -m workgroup:{<DOMAIN>} <RHOST> smb2                                                       # password spray SMB2
 ```
+
+Password guessing concentrates candidates against one or a few accounts; password spraying tests one or a small number of passwords across many accounts. Both can trigger lockout policies. The threshold is the failed-attempt count, the observation window is how long attempts are counted, and the duration is how long the account remains locked. Follow the agreed rate and test window.
 
 ## fcrack (ZIP)
 
@@ -132,6 +142,33 @@ for i in {1..100}; do printf "Password@%d\n" $i >> wordlist.txt; done    # appen
 # Mutate — remove number-only lines
 sed -i '/^[0-9]*$/d' wordlist.txt    # remove numeric-only entries
 ```
+
+## Parse Authorized Credential Datasets (PowerShell)
+
+For a lab file where each line is `username:password`, split only at the first colon so later colons remain part of the password. For `user@domain` names, keep the portion before `@`:
+
+```powershell
+Get-Content <INPUT_FILE> | ForEach-Object { $parts = $_ -split ':', 2; if ($parts.Count -eq 2) { $parts[1] } } | Set-Content -Encoding ascii <PASSWORD_OUTPUT>
+Get-Content <INPUT_FILE> | ForEach-Object { ($_ -split '@', 2)[0] } | Set-Content -Encoding ascii <USERNAME_OUTPUT>
+```
+
+## Captured Authentication Material
+
+Where packet capture is authorized, a capture can contain passwords, hashes, or session material. Limit collection to the approved interface/filter, protect the pcap, and remove it according to the engagement's data-handling requirements.
+
+```bash
+sudo tcpdump -i <INTERFACE> -nn -w <CAPTURE>.pcap port 445       # capture SMB traffic to a pcap
+PCredz -f <CAPTURE>.pcap                                          # extract supported authentication material from a pcap
+hashcat -m 5600 <NETNTLMV2_FILE> /PATH/TO/WORDLIST                # test NetNTLMv2 material offline
+hashcat -m 5600 --show <NETNTLMV2_FILE>                            # show recovered results
+```
+
+## Hash Format and Transferable Credentials
+
+- Hashcat uses OpenCL (often abbreviated OCL in course material) to use supported CPU/GPU devices; available backends depend on installed drivers.
+- An NT hash is a stored password hash and may be usable for Pass-the-Hash where the target protocol and account permit it. A NetNTLMv2 challenge-response capture is different: it can be tested offline, but is not itself an NT hash for Pass-the-Hash.
+- Pass-the-Hash depends on obtaining a usable NT hash. That hash may be difficult to acquire; do not treat a captured NetNTLMv2 response as interchangeable with it.
+- Windows authentication encountered in AD includes Kerberos, NTLMv1/NTLMv2, and legacy LANMAN challenge/response where enabled. LANMAN is especially weak: it uppercases and splits short passwords into separately crackable 7-character chunks. The NT hash is an unsalted MD4 password hash; NetNTLMv2 is a challenge-response format, not that stored hash.
 
 ## Key Wordlist Paths
 

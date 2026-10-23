@@ -1,4 +1,4 @@
-# Network and service enumeration
+ # Network and service enumeration
 
 [Practice methodology](../../README.md#practice-exam-workflow) · [Reference index](00-Reference-Index.md)
 
@@ -34,6 +34,7 @@ export ip=<RHOST>; for port in $(seq 1 65535); do timeout 0.01 bash -c "</dev/tc
 | Remote Access               | Telnet              | TCP/23                           |
 | Remote Access               | RDP                 | TCP/3389                         |
 | Remote Access               | VNC                 | TCP/5900                         |
+| Remote Management           | WinRM               | TCP/5985 (HTTP), TCP/5986 (HTTPS) |
 | Email                       | SMTP                | TCP/25                           |
 | Email                       | POP3                | TCP/110                          |
 | Email                       | IMAP                | TCP/143                          |
@@ -63,6 +64,45 @@ export ip=<RHOST>; for port in $(seq 1 65535); do timeout 0.01 bash -c "</dev/tc
 | ICS Protocols               | DNP3                | TCP/20000, UDP/20000             |
 | ICS Protocols               | Ethernet/IP         | TCP/44818                        |
 
+IANA divides port numbers into well-known (0–1023), registered (1024–49151), and dynamic/private (49152–65535) ranges. These ranges are conventions for assignment; a service can be configured on a different port, so confirm with service detection. `172.19.0.0/16` is within the RFC 1918 private range `172.16.0.0/12`.
+
+## Scan Scope and Triage
+
+- For a very large authorized range, agree on the scope and rate first. A representative sample of hosts can reduce initial effort; sample across network segments, host roles, and operating-system groups, and record that sampling does not establish full-range coverage.
+- A common-port pass is faster but can miss nonstandard services (for example, Webmin on TCP/10000). Use the engagement scope and objective to decide whether to follow it with a full port scan.
+- A practical sequence is host discovery, focused service/version scans on responsive systems, then application-specific checks based on the results. General-purpose scanning helps choose the specialized scanner; it does not replace validation.
+- Fast or distributed scanners can shorten elapsed time, but they also change traffic volume and alert patterns. Coordinate scanner source addresses and rate limits under the rules of engagement.
+
+For web-service triage, an Nmap XML result can feed a screenshot tool such as EyeWitness:
+
+```bash
+nmap -sV -p 80,443,8080 --open -oX <WEB_SCAN>.xml <AUTHORIZED_RANGE>    # identify likely web services and save XML
+eyewitness --web -x <WEB_SCAN>.xml --results <OUTPUT_DIRECTORY>         # capture web pages for review
+```
+
+Nmap script categories differ in impact. Review the selected scripts before running them; scripts that brute-force, exploit, fuzz, or may cause denial of service need explicit scope approval.
+
+For very large authorized ranges, Masscan's stateless probing can identify likely open ports quickly; rate and source coordination matter. Use it for broad discovery, then verify responsive hosts and services with a focused Nmap scan.
+
+```bash
+sudo masscan <AUTHORIZED_RANGE> -p1-65535 --rate <PACKETS_PER_SECOND> -oB <SCAN>.bin    # broad port discovery in compact binary format
+masscan --readscan <SCAN>.bin -oX <SCAN>.xml                                            # convert saved results without rescanning
+```
+
+## Interpreting Connection Checks
+
+```bash
+nc -nvw2 <RHOST> <PORT>                         # make a short TCP connection check or read an available banner
+timeout 3 nc -nv <RHOST> <PORT> < /dev/null     # bound the wait when the service sends no immediate data
+openssl s_client -connect <RHOST>:443 -brief   # speak TLS to an HTTPS service
+```
+
+A TCP connection can succeed while Netcat appears to wait: the application may be waiting for a protocol request before sending data. A stalled client does not by itself mean the port is filtered. Use the relevant protocol client or send a minimal valid request, and keep a timeout on manual probes. UDP scans need protocol-appropriate probes where possible; silence alone cannot distinguish a closed port from filtering or an application that ignored an empty datagram.
+
+In a TCP SYN scan, a SYN/ACK commonly indicates a listening port, an RST/RST-ACK commonly indicates a closed port, and silence or certain ICMP errors are inconclusive/filtered outcomes. UDP has no handshake: an ICMP port-unreachable response commonly indicates closed, a valid application response indicates open, and silence remains ambiguous.
+
+`arp -a` displays the local machine's neighbor cache. To inspect a remote Windows host, run it in a shell on that host; the command does not query a remote ARP table by itself. On Linux, `ip neigh` displays the neighbor cache.
+
 ## DNS Enumeration
 
 ```bash
@@ -70,7 +110,22 @@ export ip=<RHOST>; for port in $(seq 1 65535); do timeout 0.01 bash -c "</dev/tc
 dig @<DNS_SERVER_IP> _ldap._tcp.dc._msdcs.<AD_DOMAIN> SRV +short    # query AD domain controller SRV records
 # Example: dig @10.10.11.60 _ldap._tcp.dc._msdcs.frizz.htb SRV +short
 # Output: 0 100 389 frizzdc.frizz.htb.  (priority weight port hostname)
+
+# DNSRecon
+dnsrecon -d <DOMAIN>                                  # query common DNS record types
+dnsrecon -d <DOMAIN> -t axfr                          # test an authorized DNS zone-transfer check
+dnsrecon -d <DOMAIN> -t brt -D <SUBDOMAIN_WORDLIST>   # test subdomain candidates
+dnsrecon -d <DOMAIN> -n <DNS_SERVER>                  # use a specific DNS server
 ```
+
+## Passive Ownership Research
+
+```bash
+whois <DOMAIN>    # review domain registration data
+whois <IP>        # review IP allocation/organization data
+```
+
+WHOIS, Regional Internet Registry (RIR) records, and ASN data can help identify the organization associated with an IP range or domain. RIRs include ARIN, RIPE NCC, APNIC, LACNIC, and AFRINIC; IANA maintains the official port registry. DNS research tools (including DNSDumpster) and public contact-search services can surface hostnames, mail providers, or likely contact formats. Treat results as leads: ownership data alone does not establish that a host or person is in scope, so confirm the tested range and roles with the engagement owner.
 
 ## NetBIOS / SMB Enumeration
 
@@ -80,6 +135,15 @@ nmblookup -A <RHOST>                                                            
 enum4linux-ng -A <RHOST>                                                                                # enumerate SMB/NetBIOS/LDAP info
 smbmap -u <USERNAME> -p '<PASSWORD>' -d <DOMAIN> -H <RHOST>                                             # enumerate SMB shares and permissions
 smbmap -u '<USERNAME>' -p '<PASSWORD>' -d <DOMAIN> -H <RHOST> -x 'net group "Domain Admins" /domain'    # execute command over SMB
+```
+
+Metasploit also includes an SMB version scanner. Use it as a focused check on authorized hosts and keep the results in a project workspace; see the [Metasploit workflow](Metasploit.md#console-and-module-workflow) for module selection and database commands.
+
+```text
+msf6 > use auxiliary/scanner/smb/smb_version
+msf6 auxiliary(scanner/smb/smb_version) > show options
+msf6 auxiliary(scanner/smb/smb_version) > set RHOSTS <IN_SCOPE_HOSTS>
+msf6 auxiliary(scanner/smb/smb_version) > run
 ```
 
 ## SNMP

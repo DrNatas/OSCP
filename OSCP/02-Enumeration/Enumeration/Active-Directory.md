@@ -31,51 +31,40 @@ ldapsearch -H ldap://<RHOST> -x -s base -b '' "(objectClass=*)" "*" +
 
 ```bash
 # List all users
-ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" \
-  "(objectClass=user)" \
-  sAMAccountName,userPrincipalName,displayName,mail
+ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" "(objectClass=user)" sAMAccountName,userPrincipalName,displayName,mail
 
 # Users in specific OU
-ldapsearch -x -h <RHOST> -b "OU=IT,DC=<DOMAIN>,DC=<TLD>" \
-  "(objectClass=user)" sAMAccountName
+ldapsearch -x -h <RHOST> -b "OU=IT,DC=<DOMAIN>,DC=<TLD>" "(objectClass=user)" sAMAccountName
 ```
 
 #### Group Enumeration
 
 ```bash
 # List all groups
-ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" \
-  "(objectClass=group)" cn,member
+ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" "(objectClass=group)" cn,member
 
 # Members of specific group
-ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" \
-  "(cn=Domain Admins)" member
+ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" "(cn=Domain Admins)" member
 
 # Nested group membership
-ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" \
-  "(memberOf=CN=Domain Admins,CN=Users,DC=<DOMAIN>,DC=<TLD>)"
+ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" "(memberOf=CN=Domain Admins,CN=Users,DC=<DOMAIN>,DC=<TLD>)"
 ```
 
 #### Computer Enumeration
 
 ```bash
 # List all computers
-ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" \
-  "(objectClass=computer)" \
-  dNSHostName,operatingSystem,description
+ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" "(objectClass=computer)" dNSHostName,operatingSystem,description
 
 # Domain controllers only
-ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" \
-  "(primaryGroupID=516)" dNSHostName
+ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" "(primaryGroupID=516)" dNSHostName
 ```
 
 #### LAPS Password Discovery
 
 ```bash
 # Search for LAPS passwords (if admin of domain)
-ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" \
-  "(ms-MCS-AdmPwd=*)" \
-  sAMAccountName,ms-MCS-AdmPwd
+ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" "(ms-MCS-AdmPwd=*)" sAMAccountName,ms-MCS-AdmPwd
 ```
 
 ### Anonymous LDAP Binding
@@ -98,12 +87,10 @@ ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" -w "" 2>&1 | head
 ./kerbrute userenum -d <DOMAIN> --dc <RHOST> /path/to/userlist.txt -t 100
 
 # Password spray (try one password on all users)
-./kerbrute passwordspray -d <DOMAIN> --dc <RHOST> \
-  /path/to/userlist.txt "Password123!" -t 50
+./kerbrute passwordspray -d <DOMAIN> --dc <RHOST> /path/to/userlist.txt "Password123!" -t 50
 
 # Brute force one user (slower, more logging)
-./kerbrute bruteuser -d <DOMAIN> --dc <RHOST> \
-  /path/to/passwords.txt <USERNAME>
+./kerbrute bruteuser -d <DOMAIN> --dc <RHOST> /path/to/passwords.txt <USERNAME>
 ```
 
 ### GetNPUsers - AS-REP Roasting
@@ -124,9 +111,7 @@ hashcat -m 18200 asreproast.txt wordlist.txt
 
 ```bash
 # List all trusts
-ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" \
-  "(objectClass=trustedDomain)" \
-  cn,trustDirection,trustType
+ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" "(objectClass=trustedDomain)" cn,trustDirection,trustType
 
 # Trust relationship interpretation:
 # trustDirection: 0 (disabled), 1 (inbound), 2 (outbound), 3 (bidirectional)
@@ -153,9 +138,7 @@ Get-ForestTrust -Forest <FOREST>
 
 ```bash
 # Enumerate Group Policy Objects
-ldapsearch -x -h <RHOST> -b "CN=Policies,CN=System,DC=<DOMAIN>,DC=<TLD>" \
-  "(objectClass=groupPolicyContainer)" \
-  displayName,gPCFileSysPath
+ldapsearch -x -h <RHOST> -b "CN=Policies,CN=System,DC=<DOMAIN>,DC=<TLD>" "(objectClass=groupPolicyContainer)" displayName,gPCFileSysPath
 
 # Dangerous settings to look for:
 # - Autologon (stored passwords)
@@ -196,9 +179,7 @@ neo4j console     # Start Neo4j (default: http://localhost:7474)
 
 ```bash
 # Find service accounts with spns
-ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" \
-  "(servicePrincipalName=*)" \
-  servicePrincipalName,sAMAccountName,userAccountControl
+ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" "(servicePrincipalName=*)" servicePrincipalName,sAMAccountName,userAccountControl
 
 # Request TGS for service account
 impacket-GetUserSPNs <DOMAIN>/<USERNAME>:<PASSWORD> -dc-ip <RHOST> -request
@@ -243,8 +224,7 @@ Get-ForestTrust
 
 ```bash
 # Read LAPS password (if you have permission)
-ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" \
-  "(cn=<COMPUTER>)" ms-MCS-AdmPwd | grep -i "ms-MCS-AdmPwd"
+ldapsearch -x -h <RHOST> -b "DC=<DOMAIN>,DC=<TLD>" "(cn=<COMPUTER>)" ms-MCS-AdmPwd | grep -i "ms-MCS-AdmPwd"
 ```
 
 ### Default Credentials

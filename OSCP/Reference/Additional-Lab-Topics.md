@@ -191,3 +191,40 @@ wsgidav --host=0.0.0.0 --port=80 --auth=anonymous --root /PATH/TO/webdav/    # h
 # Send phishing email with attachment
 swaks --server <RHOST> -t <EMAIL> --from <EMAIL> --header "Subject: Staging Script" --body <FILE>.txt --attach @<FILE> --suppress-data -ap    # send test email with attachment
 ```
+
+---
+
+## Assessment Concepts
+
+- A penetration test models realistic attacker behavior under agreed constraints, validates selected flaws through controlled testing, and explains the resulting business risk. A vulnerability assessment identifies and ranks issues without exploitation; a security audit checks against a stated standard.
+- Common phases are reconnaissance, scanning, exploitation, and post-exploitation. Post-exploitation work can include situational awareness, privilege escalation, credential access, discovery, lateral movement, collection, and (only when authorized) exfiltration. Red teams test detection and response; purple teams connect offensive tests to defensive improvements.
+- Classify exploits by target: a service-side exploit attacks a network-listening service; a client-side exploit targets software that consumes attacker-controlled content and often needs user interaction; a local privilege-escalation exploit starts from existing access and seeks higher local privileges.
+- A threat is an actor or event that can cause harm; a vulnerability is a weakness a threat may exploit. Risk is commonly assessed from likelihood and impact, then prioritized against business context.
+- The "Rule of 2" is a software-risk heuristic: risk rises when a component combines untrusted input, an unsafe implementation language, and no sandbox. It is a review prompt, not proof that a vulnerability exists.
+- Application control limits which software may execute. Policies may use file path, publisher/signature, or file hash; check the actual enforcement mode and rule scope rather than assuming a product name means execution is blocked.
+- Scope is a boundary, not merely a target list. If the test is limited to server-side applications, keep validation on in-scope server behavior; do not expand to client-side activity or unrelated infrastructure.
+- Rules of engagement should cover automated blocking or shunning. Coordinate source-address exceptions or a response process so an automated defense does not unexpectedly stop the assessment or disrupt other users.
+- Record evidence as findings are identified. The introduction communicates objectives and agreed scope; the findings section prioritizes validated results and remediation. Move bulky supporting data to an appendix and link to it from the finding.
+
+## Microsoft Entra ID / Azure Identity
+
+- On-premises AD DS and Microsoft Entra ID both use groups to organize access, but their identity objects and authorization models are not interchangeable. Entra ID uses directory roles and Azure resource RBAC; on-premises AD DS uses domain security groups, ACLs, and Kerberos/NTLM-based domain services.
+- Global Administrator is a high-privilege Entra directory role; it is comparable in impact to Domain Admin but controls a different identity plane. AD FS is a federation service; `/adfs/ls/` is a common sign-in path, and the `idpinitiatedsignon.aspx` page may identify an exposed IdP-initiated sign-in endpoint.
+- In OAuth 2.0 authorization-code flow, the client redeems the code for tokens. The resource API validates an access token addressed to it and applies its scopes/roles; the client generally should not validate an API access token itself. A JWT has header, claims/payload, and signature sections; base64url encoding is not encryption.
+- Microsoft Entra Smart Lockout distinguishes familiar and unfamiliar sign-in locations and can integrate with hybrid deployments using password hash synchronization or pass-through authentication. The feature is enabled by default; custom settings require an eligible Entra license. See [Microsoft's Smart Lockout guidance](https://learn.microsoft.com/en-us/azure/active-directory/authentication/howto-password-smart-lockout).
+- The `/common/GetCredentialType` sign-in precheck can reveal whether a username is recognized and which identity-provider path applies. Course examples use `IfExistsResult` values 1 (not found), 0 (recognized with managed/Entra sign-in), and 5 or 6 (recognized with a non-Microsoft/federated path). Treat these as response clues, not a password check; endpoint behavior and values can change.
+- Azure CLI (`az`) is cross-platform; Azure PowerShell provides cmdlets for PowerShell environments. With an authorized identity that has the required VM permissions, the CLI can enumerate VMs or invoke a run command:
+
+```bash
+az vm list -o table -d
+az vm run-command invoke --command-id RunPowerShellScript --name <VM_NAME> --resource-group <RESOURCE_GROUP> --script 'whoami'
+```
+
+- Azure CLI's MSAL cache and any access/refresh tokens on a host are credential material. Their storage and protection depend on the OS and CLI version; use the current tool documentation when locating a cache.
+- Azure VMs expose an Instance Metadata Service (IMDS) on link-local `169.254.169.254`. In an authorized cloud test, the metadata endpoint can reveal instance configuration and identity information; requests require the `Metadata: true` header.
+
+```bash
+curl -H 'Metadata: true' 'http://169.254.169.254/metadata/instance?api-version=2021-02-01'
+```
+
+- AADInternals is a PowerShell module set for Entra ID/Azure AD research and administration. `AADIntPTASpy` is a high-impact PTA-agent interception technique described in course material; understand the credential-capture impact and detection requirements before including it in an authorized test plan.

@@ -48,9 +48,7 @@ Detects CMS, frameworks, analytics, CDN, hosting.
 
 ```bash
 # Standard directory brute force
-ffuf -w /usr/share/wordlists/dirb/common.txt \
-  -u http://<RHOST>/FUZZ \
-  --fs <SIZE>                 # filter by response size
+ffuf -w /usr/share/wordlists/dirb/common.txt -u http://<RHOST>/FUZZ --fs <SIZE>                 # filter by response size
   -mc 200,204,301,302,307,401 # match status codes
   -c                          # colorize output
 ```
@@ -58,46 +56,32 @@ ffuf -w /usr/share/wordlists/dirb/common.txt \
 #### Recursive Directory Discovery
 
 ```bash
-ffuf -w /usr/share/wordlists/dirb/common.txt \
-  -u http://<RHOST>/FUZZ \
-  -recursion \
-  -recursion-depth 2
+ffuf -w /usr/share/wordlists/dirb/common.txt -u http://<RHOST>/FUZZ -recursion -recursion-depth 2
 ```
 
 #### File Extension Enumeration
 
 ```bash
-ffuf -w /usr/share/wordlists/dirb/common.txt \
-  -u http://<RHOST>/FUZZ \
-  -e .php,.txt,.html,.bak,.aspx
+ffuf -w /usr/share/wordlists/dirb/common.txt -u http://<RHOST>/FUZZ -e .php,.txt,.html,.bak,.aspx
 ```
 
 #### Virtual Host/Subdomain Fuzzing
 
 ```bash
-ffuf -w /usr/share/wordlists/seclists/Discovery/DNS/subdomains-top1million-110000.txt \
-  -u http://<RHOST>/ \
-  -H "Host: FUZZ.<RHOST>" \
-  -fs 185 \
-  -ac               # auto calibrate baseline noise
+ffuf -w /usr/share/wordlists/seclists/Discovery/DNS/subdomains-top1million-110000.txt -u http://<RHOST>/ -H "Host: FUZZ.<RHOST>" -fs 185 -ac               # auto calibrate baseline noise
 ```
 
 #### Parameter Fuzzing
 
 ```bash
-ffuf -u "http://<RHOST>/<PATH>?FUZZ=<VALUE>" \
-  -w /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt \
-  -ac
+ffuf -u "http://<RHOST>/<PATH>?FUZZ=<VALUE>" -w /usr/share/seclists/Discovery/Web-Content/burp-parameter-names.txt -ac
 ```
 
 ### feroxbuster - Recursive Brute Force
 
 ```bash
 # Recursive scanning with auto-scan of discovered directories
-feroxbuster -u http://<RHOST> \
-  -w /usr/share/wordlists/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt \
-  -t 100 \
-  -r                # follow redirects
+feroxbuster -u http://<RHOST> -w /usr/share/wordlists/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt -t 100 -r                # follow redirects
   --filter-status 403
 ```
 
@@ -105,13 +89,10 @@ feroxbuster -u http://<RHOST> \
 
 ```bash
 # Directory brute force
-gobuster dir -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt \
-  -u http://<RHOST>/ \
-  -x php,txt,html,js
+gobuster dir -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt -u http://<RHOST>/ -x php,txt,html,js
 
 # DNS subdomain enumeration
-gobuster dns -d <DOMAIN> \
-  -w /usr/share/wordlists/SecLists/Discovery/DNS/subdomains-top1million-5000.txt
+gobuster dns -d <DOMAIN> -w /usr/share/wordlists/SecLists/Discovery/DNS/subdomains-top1million-5000.txt
 ```
 
 ### Common Wordlists
@@ -137,8 +118,7 @@ arjun -u http://<RHOST>/<PATH> -m GET
 arjun -u http://<RHOST>/<PATH> -m POST
 
 # With authentication cookie
-arjun -u http://<RHOST>/<PATH> \
-  --headers "Cookie: <COOKIE>"
+arjun -u http://<RHOST>/<PATH> --headers "Cookie: <COOKIE>"
 
 # Scan list of URLs
 arjun -i <URLS_FILE> -oT output.txt
@@ -148,10 +128,7 @@ arjun -i <URLS_FILE> -oT output.txt
 
 ```bash
 # Common API paths
-ffuf -u https://<RHOST>/api/v2/FUZZ \
-  -w api_endpoints.txt \
-  -c -ac -t 250 \
-  -fc 400,404,412
+ffuf -u https://<RHOST>/api/v2/FUZZ -w api_endpoints.txt -c -ac -t 250 -fc 400,404,412
 ```
 
 ---
@@ -177,9 +154,7 @@ curl -s http://<RHOST>/.git/HEAD
 ### Backup File Discovery
 
 ```bash
-ffuf -w /usr/share/wordlists/seclists/Discovery/Web-Content/common-backups.txt \
-  -u http://<RHOST>/FUZZ \
-  -mc 200
+ffuf -w /usr/share/wordlists/seclists/Discovery/Web-Content/common-backups.txt -u http://<RHOST>/FUZZ -mc 200
 ```
 
 ---
@@ -195,14 +170,10 @@ This is general lab material, not part of the practice-exam workflow. See the [e
 nuclei -target http://<RHOST> -as
 
 # Scan by severity
-nuclei -target http://<RHOST> \
-  -s medium,high,critical \
-  -o nuclei-findings.txt
+nuclei -target http://<RHOST> -s medium,high,critical -o nuclei-findings.txt
 
 # Scan list of URLs with tags
-nuclei -l urls.txt \
-  -tags exposure,misconfig,cve \
-  -rl 25 -c 10
+nuclei -l urls.txt -tags exposure,misconfig,cve -rl 25 -c 10
 
 # Output as JSON for analysis
 nuclei -target http://<RHOST> -as -jsonl -o findings.jsonl
@@ -266,9 +237,7 @@ grep -ro '/api/[^"\ ]*' *.js | sort -u
 
 ```bash
 # Enumerate users, themes, plugins
-wpscan --url https://<RHOST> \
-  --enumerate u,t,p \
-  --plugins-detection aggressive
+wpscan --url https://<RHOST> --enumerate u,t,p --plugins-detection aggressive
 
 # Check for known vulnerabilities
 wpscan --url https://<RHOST> --api-token <TOKEN> --detection passive
