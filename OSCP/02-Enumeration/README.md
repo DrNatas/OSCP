@@ -1,3 +1,8 @@
+---
+title: "2. Enumeration"
+tags: [oscp, enumeration]
+---
+
 # 2. Enumeration
 
 [Main guide](../README.md) · [Next: initial access](../03-Initial-Access/README.md)

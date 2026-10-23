@@ -6,7 +6,7 @@ difficulty: Intermediate
 tools: [ldapsearch, Kerbrute, PowerView, BloodHound, adPEAS]
 ---
 
-#  Active Directory Enumeration
+# Active Directory Enumeration
 
 > AD enumeration is critical for understanding the domain structure, finding weak configurations, and planning privilege escalation chains.
 

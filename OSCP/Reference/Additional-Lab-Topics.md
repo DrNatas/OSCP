@@ -1,3 +1,8 @@
+---
+title: "Additional lab topics"
+tags: [oscp, reference]
+---
+
 # Additional lab topics
 
 [Practice methodology](../../README.md#practice-exam-workflow) · [Reference index](00-Reference-Index.md)

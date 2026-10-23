@@ -1,3 +1,8 @@
+---
+title: "Linux enumeration and privilege escalation"
+tags: [oscp, reference]
+---
+
 # Linux enumeration and privilege escalation
 
 [Practice methodology](../../README.md#practice-exam-workflow) · [Reference index](00-Reference-Index.md)

@@ -1,3 +1,8 @@
+---
+title: "File Upload Attacks"
+tags: [oscp, initial-access]
+---
+
 # File Upload Attacks
 Maybe web applications provide a means of uploading files to the host server or application, allowing for another threat vector to be possible.\
 User input may not be correctly filtered or validated, allowing for the execution of arbitrary commands to start off more complex attacks.

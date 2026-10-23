@@ -1,3 +1,8 @@
+---
+title: "Port forwarding and tunneling"
+tags: [oscp, reference]
+---
+
 # Port forwarding and tunneling
 
 [Practice methodology](../../README.md#practice-exam-workflow) · [Reference index](00-Reference-Index.md)

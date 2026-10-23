@@ -1,3 +1,8 @@
+---
+title: "6. Active Directory"
+tags: [oscp, active-directory]
+---
+
 # 6. Active Directory
 
 [Main guide](../README.md) · [AD enumeration](../02-Enumeration/Enumeration/Active-Directory.md) · [AD commands](../Reference/Active-Directory.md)

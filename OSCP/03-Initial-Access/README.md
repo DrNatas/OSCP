@@ -1,3 +1,8 @@
+---
+title: "3. Initial access"
+tags: [oscp, initial-access]
+---
+
 # 3. Initial access
 
 [Main guide](../README.md) · Next: [Linux](../04-Linux-Escalation/README.md), [Windows](../05-Windows-Escalation/README.md), or [AD](../06-Active-Directory/README.md)

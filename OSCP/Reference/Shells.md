@@ -1,3 +1,8 @@
+---
+title: "Payloads and reverse shells"
+tags: [oscp, reference]
+---
+
 # Payloads and reverse shells
 
 [Practice methodology](../../README.md#practice-exam-workflow) · [Reference index](00-Reference-Index.md)

@@ -1,3 +1,8 @@
+---
+title: "Payloads and resources"
+tags: [oscp, initial-access]
+---
+
 # Payloads and resources
 
 - [Shell commands](../../Reference/Shells.md)
@@ -5,5 +10,5 @@
 - [Wordlists](../../Reference/Credentials.md#wordlists)
 - [Custom scripts](Custom-Scripts/README.md)
 - [Resource files](../../resources/)
-- [Exploit source files](../../exploits/)
+- [Exploit source files](../../resources/)
 - [Metasploit restrictions](../../../README.md#exam-rules)

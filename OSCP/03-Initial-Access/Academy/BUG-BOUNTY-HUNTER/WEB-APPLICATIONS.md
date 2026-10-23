@@ -1,3 +1,8 @@
+---
+title: "WEB APPLICATIONS"
+tags: [oscp, initial-access]
+---
+
 # WEB APPLICATIONS
 ## INTRO
 Web applications are interactive applications that run in the browser.\

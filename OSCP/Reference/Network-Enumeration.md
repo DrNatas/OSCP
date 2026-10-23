@@ -1,3 +1,8 @@
+---
+title: "AD Domain Controller SRV Record Lookup"
+tags: [oscp, reference]
+---
+
  # Network and service enumeration
 
 [Practice methodology](../../README.md#practice-exam-workflow) · [Reference index](00-Reference-Index.md)

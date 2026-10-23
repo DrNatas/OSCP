@@ -1,3 +1,8 @@
+---
+title: "8. Evidence and reporting"
+tags: [oscp, reporting]
+---
+
 # 8. Evidence and reporting
 
 [Main guide](../README.md) · [Machine template](Writeup-Templates/Writeup-Template.md) · [Exam rules](../../README.md#exam-rules)

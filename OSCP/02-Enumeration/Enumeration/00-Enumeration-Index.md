@@ -1,3 +1,8 @@
+---
+title: "Enumeration"
+tags: [oscp, enumeration]
+---
+
 # Enumeration
 
 - [Workflow](../README.md)

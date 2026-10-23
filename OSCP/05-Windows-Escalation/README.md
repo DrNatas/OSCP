@@ -1,3 +1,8 @@
+---
+title: "5. Windows privilege escalation"
+tags: [oscp, windows, privilege-escalation]
+---
+
 # 5. Windows privilege escalation
 
 [Main guide](../README.md) · [Windows commands](../Reference/Windows.md)

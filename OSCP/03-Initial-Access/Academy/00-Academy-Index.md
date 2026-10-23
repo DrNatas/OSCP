@@ -4,7 +4,7 @@ description: Bug Bounty Hunter and security training materials
 tags: [academy, training, bug-bounty, security]
 ---
 
-#  Academy Training Materials
+# Academy Training Materials
 
 > Hack the Box Academy courses and training materials integrated into your OSCP methodology.
 

@@ -4,8 +4,9 @@ description: Document individual vulnerabilities and findings
 tags: [template, findings, oscp]
 ---
 
-#  Vulnerability Findings Template
+# Vulnerability Findings Template
 
+> [!info]
 > Use this template to document individual vulnerabilities discovered during testing. Useful for reports and audit documentation.
 
 ---
@@ -114,7 +115,7 @@ Explanation: How does this demonstrate the vulnerability?
 
 ### Screenshots
 
-> Attach screenshots showing:
+> [!tip] Attach screenshots showing
 > - The vulnerable input/parameter
 > - The successful exploitation
 > - The impact (data accessed, command executed, etc.)

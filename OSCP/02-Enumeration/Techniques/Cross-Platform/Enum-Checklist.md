@@ -5,7 +5,8 @@ tags: [checklist, enumeration, recon]
 
 # Enumeration Checklist
 
-> Canonical reasoning note: [Reconnaissance and service enumeration](01-Recon-and-Service-Enumeration.md). This page is a command checklist; use the canonical note to decide what each result means and which HTB example to review.
+> [!info] Canonical reasoning note
+> Read [[01-Recon-and-Service-Enumeration|Reconnaissance and service enumeration]] to decide what each result means and which HTB example to review. This page is a command checklist only.
 
 Run through this methodically. Thorough enumeration wins exams.
 

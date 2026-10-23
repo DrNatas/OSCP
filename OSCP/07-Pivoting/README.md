@@ -1,3 +1,8 @@
+---
+title: "7. Pivoting"
+tags: [oscp, pivoting]
+---
+
 # 7. Pivoting
 
 [Main guide](../README.md) · [Tunnel commands](../Reference/Pivoting.md)

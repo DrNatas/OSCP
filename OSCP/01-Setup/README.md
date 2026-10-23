@@ -1,3 +1,8 @@
+---
+title: "1. Setup"
+tags: [oscp, setup]
+---
+
 # 1. Setup
 
 [Main guide](../README.md) · [Next: enumeration](../02-Enumeration/README.md)

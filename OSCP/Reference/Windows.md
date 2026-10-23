@@ -1,3 +1,8 @@
+---
+title: "Windows enumeration and privilege escalation"
+tags: [oscp, reference]
+---
+
 # Windows enumeration and privilege escalation
 
 [Practice methodology](../../README.md#practice-exam-workflow) · [Reference index](00-Reference-Index.md)

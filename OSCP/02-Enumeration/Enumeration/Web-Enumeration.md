@@ -6,7 +6,7 @@ difficulty: Beginner
 tools: [ffuf, Burp, httpx, Nuclei, nikto, WhatWeb]
 ---
 
-#  Web Application Enumeration
+# Web Application Enumeration
 
 > Comprehensive reconnaissance of web services, technologies, and attack surfaces.
 

@@ -1,3 +1,8 @@
+---
+title: "Custom scripts"
+tags: [oscp, initial-access]
+---
+
 # Custom scripts
 
 ## KeePass password attempts

@@ -1,3 +1,8 @@
+---
+title: "Web enumeration and exploitation"
+tags: [oscp, reference]
+---
+
 # Web enumeration and exploitation
 
 [Practice methodology](../../README.md#practice-exam-workflow) · [Reference index](00-Reference-Index.md)

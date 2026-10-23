@@ -1,3 +1,8 @@
+---
+title: "Active Directory commands"
+tags: [oscp, reference]
+---
+
 # Active Directory commands
 
 [Practice methodology](../../README.md#practice-exam-workflow) · [Reference index](00-Reference-Index.md)

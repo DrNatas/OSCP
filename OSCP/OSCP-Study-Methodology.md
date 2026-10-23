@@ -4,7 +4,7 @@ description: Three-phase approach to passing OSCP using this vault
 tags: [oscp, methodology, study-guide, planning]
 ---
 
-#  OSCP Study Methodology
+# OSCP Study Methodology
 
 > A structured three-phase approach to mastering penetration testing and passing the OSCP exam using this integrated vault.
 

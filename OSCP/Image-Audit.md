@@ -1,3 +1,8 @@
+---
+title: "Image audit"
+tags: [oscp, guide]
+---
+
 # Image audit
 
 Checked 2026-10-08. Screenshots stay at the point in each note where they were originally referenced. No replacement or evidence image was fabricated.

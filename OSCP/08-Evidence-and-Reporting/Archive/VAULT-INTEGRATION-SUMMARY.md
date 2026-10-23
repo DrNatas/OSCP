@@ -1,3 +1,8 @@
+---
+title: "Vault integration history"
+tags: [oscp, reporting, archive]
+---
+
 # Vault integration history
 
 > Historical migration summary. The current navigation is [phase-first](../../README.md); use the [root HTB index](../../../Writeups/00-HTB-Solutions-Index.md) for the complete current catalog. Counts and paths below describe the earlier migration snapshot.

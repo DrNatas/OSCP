@@ -1,3 +1,8 @@
+---
+title: "4. Linux privilege escalation"
+tags: [oscp, linux, privilege-escalation]
+---
+
 # 4. Linux privilege escalation
 
 [Main guide](../README.md) · [Linux commands](../Reference/Linux.md)

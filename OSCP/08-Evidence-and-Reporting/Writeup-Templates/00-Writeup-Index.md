@@ -1,3 +1,8 @@
+---
+title: "Writeup templates"
+tags: [oscp, reporting, template]
+---
+
 # Writeup templates
 
 - [Machine notes](Writeup-Template.md)

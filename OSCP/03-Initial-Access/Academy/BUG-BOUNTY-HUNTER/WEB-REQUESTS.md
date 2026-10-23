@@ -1,3 +1,8 @@
+---
+title: "Web Requests"
+tags: [oscp, initial-access]
+---
+
 # Web Requests
 ## HTTP
 The *Hyper Text Transport Protocol* is *application* level for accessing web resources.\
@@ -18,7 +23,8 @@ Breakdown:
 - ?login=true is the ***query string*** which consists of a parameter (login) and a value (true) which can have multiple connected by *&*
 - #status is a ***fragment*** which are processed by the browsers on the client-side to locate sections within the primary resource (e.g. a header or section on the page)
 
-> Not all components are required to access a resource. The main mandatory fields are the scheme and the host, without which the request would have no resource to request.
+> [!info] Mandatory fields
+> Not all components are required to access a resource. The scheme and the host are mandatory; without them the request has no resource to request.
 
 ---
 ### HTTP Flow
@@ -26,7 +32,8 @@ The user enters the URL into a browser to access it.\
 From there, a *Domain Name reSolution* or *DNS* request is sent to the *DNS* server in order to resolve the domain to an IP.\
 The DNS server looks up the domain's IP and returns it.
 
-> Note: the */etc/hosts* file is used first, thenthe DNS server and so on
+> [!note] Name resolution order
+> The */etc/hosts* file is checked first, then the DNS server, and so on.
 
 
 Once the browser gets the IP address linked to the requested domain, it sends a GET request to the default HTTP port (e.g. 80), asking for the root / path.\
@@ -71,8 +78,9 @@ Breakdown:
 - /users/login.html is the *path*
 - HTTP/1.1 is the *version*
 
-> Note: HTTP version 1.X sends requests as clear-text, and uses a new-line character to separate different fields and different requests.
->> HTTP version 2.X, on the other hand, sends requests as binary data in a dictionary form.
+> [!note] HTTP/1.x vs HTTP/2
+> HTTP/1.x sends requests as clear text, using a new-line character to separate fields and requests.
+> HTTP/2.x, on the other hand, sends requests as binary data in a dictionary form.
 
 Example response:
 ```Bash

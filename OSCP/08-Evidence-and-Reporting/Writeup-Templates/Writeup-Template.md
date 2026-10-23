@@ -1,3 +1,8 @@
+---
+title: "TARGET — practice notes"
+tags: [oscp, reporting, template]
+---
+
 # TARGET — practice notes
 
 ## Target and starting conditions

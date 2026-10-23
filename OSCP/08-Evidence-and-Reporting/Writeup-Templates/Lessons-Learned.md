@@ -1,3 +1,8 @@
+---
+title: "Practice review"
+tags: [oscp, reporting, template]
+---
+
 # Practice review
 
 - Machine / session:

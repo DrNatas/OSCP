@@ -1,3 +1,8 @@
+---
+title: "Passwords and credential material"
+tags: [oscp, reference]
+---
+
 # Passwords and credential material
 
 [Practice methodology](../../README.md#practice-exam-workflow) · [Reference index](00-Reference-Index.md)
