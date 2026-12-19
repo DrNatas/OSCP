@@ -16,7 +16,7 @@ tags:
 > [!note] Scope of this page
 > The OSCP exam fixes scope to supplied IPs, so the planning sections below matter most on real engagements. The attacker models, "five ways in", and reporting discipline still sharpen how you work a box.
 
-> [!abstract] Mindset
+> [!note] Mindset
 > Balance two forces: **think like a hacker** (pragmatic, follow the promising lead) and **help defenders improve** (repeatable process, document as you go, minimize risk to production).
 
 ## Core definitions

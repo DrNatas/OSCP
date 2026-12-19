@@ -114,6 +114,17 @@ Tools support a hypothesis; they do not replace one. Use the [[OSCP/Reference/To
 
 Avoid creating another general checklist when a canonical technique or reference note already owns the material. Improve the canonical note and link the machine evidence instead.
 
+## Formatting conventions
+
+Keep a consistent visual hierarchy across phase, technique, and reference notes:
+
+- Include YAML frontmatter with `title`, `description`, and `tags`; make the single H1 match `title`.
+- Use H2 for main sections, H3 for subsections, and H4 only for a further level.
+- Leave one blank line around headings, tables, and fenced code blocks. Label every code fence with its language, such as `bash`, `powershell`, `cmd`, `sql`, or `text`.
+- Use tables for compact comparisons and lists for procedures. Keep explanations in paragraphs.
+- Use Obsidian callouts sparingly for color: `[!note]` for context or scope, `[!tip]` for shortcuts, `[!warning]` for risk or stop conditions, and `[!important]` for critical prerequisites or impact. Use `[!example]` for worked examples and `[!quote]` for quoted text.
+- Keep ordinary explanations as prose; do not add decorative HTML or CSS colors.
+
 ## Add a useful note
 
 When documenting a new box or technique, include:

@@ -11,9 +11,10 @@ tags:
   - oscp
   - sec560
 ---
+
 # Obtaining access to back-up NTDS.dit file
 
-> [!info] Phase
+> [!note] Phase
 > **Domain Dominance** — attacking the Active Directory infrastructure to get the "keys to the kingdom." With domain admin rights an attacker gets unlimited access to domain resources and can set up persistent, unconditional access to AD even after credentials change.
 
 ## Why the database matters

@@ -15,7 +15,7 @@ topic: Domain Dominance
 
 # Skeleton key
 
-> [!info] Phase
+> [!note] Phase
 > **Domain Dominance** — Skeleton Key is a persistence technique that changes how a compromised domain controller (DC) verifies passwords. Users can continue signing in with their usual passwords while the DC also accepts an unauthorized alternative.
 
 ## Key idea

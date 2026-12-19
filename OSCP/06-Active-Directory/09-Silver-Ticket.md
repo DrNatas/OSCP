@@ -19,7 +19,7 @@ topic: Silver Ticket
 
 # Silver ticket: generation and use
 
-> [!info] Topic
+> [!note] Topic
 > **Silver Ticket** — how to **generate** a silver ticket with Impacket and then **load/use** it on Linux or Windows. See [[OSCP/06-Active-Directory/07-Kerberos-Study-Notes#Silver Ticket|the service-ticket overview]] for why the attack works.
 
 ---
