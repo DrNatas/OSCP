@@ -1,14 +1,39 @@
 ---
-title: "Passwords and credential material"
-tags: [oscp, reference]
+title: Passwords and credential material
+description: Commands preserved from the original reference. Replace angle-bracket
+  placeholders before running; check your installed tool’s help for version-specific
+  options.
+tags:
+  - oscp
+  - reference
 ---
 
 # Passwords and credential material
 
-[Practice methodology](../../README.md#practice-exam-workflow) · [Reference index](00-Reference-Index.md)
+[[README#Practice exam workflow|Practice methodology]] · [[OSCP/Reference/00-Reference-Index|Reference index]]
 
 Commands preserved from the original reference. Replace angle-bracket placeholders before running; check your installed tool’s help for version-specific options.
 
+## Cracking approach
+
+- **Online guessing** hits live systems: slow, noisy, triggers lockouts. **Offline cracking** runs against stolen hashes: stealthier and orders of magnitude faster. Prefer offline whenever you can obtain the hash.
+- **ABC — Always Be Cracking.** Password reuse across users, services, and sites is common, so keep a long-running cracking job going while you work other paths.
+- Build wordlists from leaked lists (SkullSecurity, CrackStation) plus site crawls (`cewl`), filter and dedupe (`pw-inspector ... | sort -u`), and consider cloud GPU cracking (AWS EC2 / NPK) for slow hashes.
+
+## Hash formats (identify before you crack)
+
+| Format                | Hashcat `-m`     | Notes                                                                                                                                        |
+|-----------------------|------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| LM (LANMAN)           | 3000             | Unsalted; uppercased, padded to 14 chars, split into two 7-char halves, DES over constant `KGS!@#$%`. Effectively plaintext on a modern GPU. |
+| NT (NTLM)             | 1000             | Unsalted MD4 of the UTF-16 password; case preserved, up to 127 chars.                                                                        |
+| LANMAN C/R, NTLMv1    | 5500 (NetNTLMv1) | 16-byte hash padded to 21, split into three 7-byte DES keys encrypting the server challenge.                                                 |
+| NetNTLMv2             | 5600             | Two rounds of HMAC-MD5 over username, domain, server + client challenge. Capture with Responder; crack or relay.                             |
+| md5crypt `$1$`        | 500              | crypt(3), ~1,000 rounds (MD5).                                                                                                               |
+| bcrypt `$2$` / `$2a$` | 3200             | Blowfish-based.                                                                                                                              |
+| sha256crypt `$5$`     | 7400             | 5,000 default rounds.                                                                                                                        |
+| sha512crypt `$6$`     | 1800             | 5,000 default rounds; standard modern `/etc/shadow` format.                                                                                  |
+
+Linux `crypt(3)` hashes are salted and iterated, stored in `/etc/shadow` (readable only by UID 0 / `shadow` group). Smartcard/CAC accounts with *"Smart Card required for interactive logon"* get a static random NT hash in AD — still crackable to nothing useful, but present.
 
 ## hashcat
 
@@ -31,21 +56,20 @@ echo \$1 > custom.rule                          # append 1
 echo 'c' >> custom.rule                         # capitalize first
 hashcat -r custom.rule --stdout wordlist.txt    # preview
 
-# Hybrid attacks: append a digit mask to each word, or prepend a special character mask
-hashcat -m 13100 -a 6 hashes.kerberoast wordlist.txt ?d    # wordlist candidate followed by one digit
-hashcat -m 13100 -a 7 hashes.kerberoast ?s wordlist.txt    # one special character followed by a wordlist candidate
-
 # Identify hash type
 hashcat --identify --user <FILE>    # identify hash mode from file
+
+# Masks and management
+hashcat -m 1000 -a 6 hash.txt wordlist.txt '?d?d?d'    # append brute (wordlist + mask); -a 7 prepends
+hashcat -m 1000 -a 3 hash.txt '?u?l?l?l?l?d?d' --increment    # pure mask; ?l ?u ?d ?s ?a charsets
+hashcat --show -m 1000 hash.txt                        # show already-cracked hashes (from potfile)
+hashcat --restore                                      # resume an interrupted session
+# While running: press 's' for status, 'p' to pause. Cracked results persist in hashcat.potfile.
 
 # OpenSSH key
 openssl pkcs8 -in id_rsa -outform DER -out key.der -nocrypt    # convert OpenSSH key for cracking
 hashcat -m 16200 key.der /PATH/TO/WORDLIST                     # crack OpenSSH private key
 ```
-
-Hashcat records recovered pairs in its potfile; use `hashcat --show` to display recovered results for a hash file. Keep the potfile protected because it contains plaintext credentials; the default location depends on the OS and Hashcat configuration.
-
-Common Linux shadow hash prefixes include `$1$` (MD5-crypt), `$5$` (SHA-256-crypt), `$6$` (SHA-512-crypt), and `$2a$`/`$2b$`/`$2y$` (bcrypt variants). Use the prefix and installed tool's hash identification to choose the correct cracking mode.
 
 ## John
 
@@ -67,15 +91,13 @@ hydra <RHOST> -l <USERNAME> -P /PATH/TO/WORDLIST http-post-form "/index.php:user
 hydra -L users.txt -p <PASSWORD> -m workgroup:{<DOMAIN>} <RHOST> smb2                                                       # password spray SMB2
 ```
 
-Password guessing concentrates candidates against one or a few accounts; password spraying tests one or a small number of passwords across many accounts. Both can trigger lockout policies. The threshold is the failed-attempt count, the observation window is how long attempts are counted, and the duration is how long the account remains locked. Follow the agreed rate and test window.
-
-## fcrack (ZIP)
+## Fcrack (ZIP)
 
 ```bash
 fcrackzip -u -D -p /PATH/TO/WORDLIST <FILE>.zip    # crack ZIP password with dictionary
 ```
 
-## mimikatz
+## Mimikatz
 
 ```bash
 privilege::debug                                                                    # enable debug privilege
@@ -90,14 +112,27 @@ vault::cred                                                                     
 vault::list                                                                         # list Windows Vault entries
 ```
 
-## pypykatz
+## Pypykatz
 
 ```bash
 pypykatz lsa minidump lsass.dmp       # parse LSASS minidump offline
 pypykatz registry --sam sam system    # parse SAM/SYSTEM hives offline
 ```
 
-## Group Policy Preferences (GPP)
+## Obtaining hashes
+
+```bash
+# Local SAM / registry (as SYSTEM)
+run post/windows/gather/smart_hashdump                               # Meterpreter: SAM or ntds.dit from disk
+# Domain controller — ntds.dit is exclusively locked; stage a copy first
+ntdsutil "ac in ntds" "ifm" "cr fu c:\backup" q q                   # IFM: dump ntds.dit + SYSTEM to c:\backup
+secretsdump.py -ntds ntds.dit -system SYSTEM LOCAL                  # parse the staged copy offline
+secretsdump.py <DOMAIN>/<USER>:<PASS>@<DC_IP>                       # remote DCSync (MS-DRSR), no file needed
+```
+
+Alternatives for the DC: VSS (`vssown.vbs`), `Invoke-NinjaCopy`, or diskshadow. See [[OSCP/Reference/Active-Directory#DCSync|DCSync]] and [[OSCP/Reference/Active-Directory#Volume Shadow Copy (ntds.dit)|ntds.dit via Volume Shadow Copy]].
+
+## Group policy preferences (GPP)
 
 ```bash
 python3 gpp-decrypt.py -f Groups.xml     # decrypt GPP cpassword from XML
@@ -148,36 +183,17 @@ for i in {1..100}; do printf "Password@%d\n" $i >> wordlist.txt; done    # appen
 sed -i '/^[0-9]*$/d' wordlist.txt    # remove numeric-only entries
 ```
 
-## Parse Authorized Credential Datasets (PowerShell)
-
-For a lab file where each line is `username:password`, split only at the first colon so later colons remain part of the password. For `user@domain` names, keep the portion before `@`:
-
-```powershell
-Get-Content <INPUT_FILE> | ForEach-Object { $parts = $_ -split ':', 2; if ($parts.Count -eq 2) { $parts[1] } } | Set-Content -Encoding ascii <PASSWORD_OUTPUT>
-Get-Content <INPUT_FILE> | ForEach-Object { ($_ -split '@', 2)[0] } | Set-Content -Encoding ascii <USERNAME_OUTPUT>
-```
-
-## Captured Authentication Material
-
-Where packet capture is authorized, a capture can contain passwords, hashes, or session material. Limit collection to the approved interface/filter, protect the pcap, and remove it according to the engagement's data-handling requirements.
+## Reporting cracked passwords
 
 ```bash
-sudo tcpdump -i <INTERFACE> -nn -w <CAPTURE>.pcap port 445       # capture SMB traffic to a pcap
-PCredz -f <CAPTURE>.pcap                                          # extract supported authentication material from a pcap
-hashcat -m 5600 <NETNTLMV2_FILE> /PATH/TO/WORDLIST                # test NetNTLMv2 material offline
-hashcat -m 5600 --show <NETNTLMV2_FILE>                            # show recovered results
+pipal cracked.txt    # analyze length, patterns, and top passwords across a cracked set
 ```
 
-## Hash Format and Transferable Credentials
+Always redact hashes and cleartext passwords in the final report, and confirm cracked passwords are changed as part of remediation.
 
-- Hashcat uses OpenCL (often abbreviated OCL in course material) to use supported CPU/GPU devices; available backends depend on installed drivers.
-- An NT hash is a stored password hash and may be usable for Pass-the-Hash where the target protocol and account permit it. A NetNTLMv2 challenge-response capture is different: it can be tested offline, but is not itself an NT hash for Pass-the-Hash.
-- Pass-the-Hash depends on obtaining a usable NT hash. That hash may be difficult to acquire; do not treat a captured NetNTLMv2 response as interchangeable with it.
-- Windows authentication encountered in AD includes Kerberos, NTLMv1/NTLMv2, and legacy LANMAN challenge/response where enabled. LANMAN is especially weak: it uppercases and splits short passwords into separately crackable 7-character chunks. The NT hash is an unsalted MD4 password hash; NetNTLMv2 is a challenge-response format, not that stored hash.
+## Key wordlist paths
 
-## Key Wordlist Paths
-
-```
+```text
 /usr/share/wordlists/rockyou.txt
 /usr/share/wordlists/fasttrack.txt
 /usr/share/hashcat/rules/best64.rule

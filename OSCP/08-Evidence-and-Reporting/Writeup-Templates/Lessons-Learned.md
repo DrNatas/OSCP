@@ -1,6 +1,11 @@
 ---
-title: "Practice review"
-tags: [oscp, reporting, template]
+title: Practice review
+description: Quick reference for Practice review during OSCP study and exam preparation.
+tags:
+  - oscp
+  - evidence
+  - reporting
+  - template
 ---
 
 # Practice review
@@ -15,4 +20,4 @@ tags: [oscp, reporting, template]
 - Evidence or screenshot improvement:
 - Next practice objective:
 
-[Methodology](../../../README.md#practice-exam-workflow)
+[[README#Practice exam workflow|Methodology]]

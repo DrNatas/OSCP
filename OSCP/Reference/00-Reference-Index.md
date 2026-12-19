@@ -1,26 +1,39 @@
 ---
-title: "Command reference"
-tags: [oscp, reference]
+title: Command reference
+description: Additional lab topics and historical exploits are background references,
+  not a default practice-exam checklist.
+tags:
+  - oscp
+  - reference
+  - index
 ---
 
 # Command reference
 
-Use the [practice methodology](../../README.md#practice-exam-workflow) to choose the next action. These topic pages hold detailed command syntax.
+[[OSCP/Reference/00-Study-Topics|Study topics by phase]] · [[OSCP/Reference/Privesc-Persistence-and-Password-Attacks|Cross-platform privilege and persistence notes]]
 
-- [Tool catalog](Tools-Catalog.md)
-- [Shell access and file transfers](Access-and-Transfers.md)
-- [Network and service enumeration](Network-Enumeration.md)
-- [Web enumeration and exploitation](Web.md)
-- [Databases and SQL injection](Databases.md)
-- [Passwords and credential material](Credentials.md)
-- [Metasploit](Metasploit.md)
-- [Linux enumeration and privilege escalation](Linux.md)
-- [Windows enumeration and privilege escalation](Windows.md)
-- [Active Directory commands](Active-Directory.md)
-- [Port forwarding and tunneling](Pivoting.md)
-- [Additional lab topics](Additional-Lab-Topics.md)
-- [CVE and local privilege escalation reference](CVE-Reference.md)
-- [Payloads and reverse shells](Shells.md)
-- [Evidence and reporting](../08-Evidence-and-Reporting/README.md)
+Use the [[README#Practice exam workflow|practice methodology]] to choose the next action. These topic pages hold detailed command syntax.
+
+- [[OSCP/Reference/Tools-Catalog|Tool catalog]]
+- [[OSCP/Reference/Engagement-Methodology|Engagement planning and methodology]]
+- [[OSCP/Reference/Access-and-Transfers|Shell access and file transfers]]
+- [[OSCP/Reference/Network-Enumeration|Network and service enumeration]]
+- [[OSCP/Reference/Web|Web enumeration and exploitation]]
+- [[OSCP/Reference/Databases|Databases and SQL injection]]
+- [[OSCP/Reference/Credentials|Passwords and credential material]]
+- [[OSCP/Reference/Metasploit|Metasploit]]
+- [[OSCP/Reference/Linux|Linux enumeration and privilege escalation]]
+- [[OSCP/Reference/Windows|Windows enumeration and privilege escalation]]
+- [[OSCP/Reference/Active-Directory|Active Directory commands]]
+- [[OSCP/Reference/AD-Tools|AD tools — which tool, when]]
+- [[OSCP/Reference/Pivoting|Port forwarding and tunneling]]
+- [[OSCP/Reference/Lateral-Movement|Lateral movement and remote execution]]
+- [[OSCP/Reference/Persistence|Persistence]]
+- [[OSCP/Reference/Sliver|Sliver C2]]
+- [[OSCP/Reference/Additional-Lab-Topics|Additional lab topics]]
+- [[OSCP/Reference/CVE-Reference|CVE and local privilege escalation reference]]
+- [[OSCP/Reference/Shells|Payloads and reverse shells]]
+- [[OSCP/Reference/Exam-Cheatsheet|Exam-day cheat sheet]]
+- [[OSCP/08-Evidence-and-Reporting/README|Evidence and reporting]]
 
 Additional lab topics and historical exploits are background references, not a default practice-exam checklist.

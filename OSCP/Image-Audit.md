@@ -1,6 +1,11 @@
 ---
-title: "Image audit"
-tags: [oscp, guide]
+title: Image audit
+description: Checked 2026-10-08. Screenshots stay at the point in each note where
+  they were originally referenced. No replacement or evidence image was fabricated.
+tags:
+  - oscp
+  - images
+  - audit
 ---
 
 # Image audit
@@ -16,38 +21,39 @@ Checked 2026-10-08. Screenshots stay at the point in each note where they were o
 
 ## Missing local originals
 
-Nine distinct files are absent from the checkout. They were also not found in repository history or a filename search of Documents and Downloads. Eleven original placements are marked in the notes because two images appeared at more than one relevant step. Restore each original to its destination below, then replace the missing-image notice with a relative image embed.
+Ten distinct files are absent from the checkout. They were also not found in repository history or a filename search of Documents and Downloads. Twelve original placements are marked in the notes because two images appeared at more than one relevant step. Restore each original to its destination below, then replace the missing-image notice with a relative image embed.
 
-| Note | Original reference | Restore destination relative to note |
-| --- | --- | --- |
-| [Voleur](../Writeups/HTB-Machines/Voleur.md) | `/Images/voleur/svc_ldap_to_restore_users.png` | `images/svc_ldap_to_restore_users.png` |
-| [Voleur](../Writeups/HTB-Machines/Voleur.md) | `/Images/voleur/generic-write-lacey.png` | `images/generic-write-lacey.png` |
-| [TombWatcher](../Writeups/HTB-Machines/TombWatcher.md) | `/Images//TombWatcher.png` | `images/TombWatcher.png` |
-| [TombWatcher](../Writeups/HTB-Machines/TombWatcher.md) | `/Images/alfred-tombwatcher.png` | `images/alfred-tombwatcher.png` |
-| [TombWatcher](../Writeups/HTB-Machines/TombWatcher.md) | `/Images/WriteSPN.png` | `images/WriteSPN.png` |
-| [TombWatcher](../Writeups/HTB-Machines/TombWatcher.md) | `Images/infra-to-ansible.png` | `images/infra-to-ansible.png` |
-| [TombWatcher](../Writeups/HTB-Machines/TombWatcher.md) | `/Images/sam-to-john.png` | `images/sam-to-john.png` |
-| [Puppy](../Writeups/HTB-Machines/Puppy.md) | `/Images/puppy.htb/puppy-to-developers.png` | `images/puppy-to-developers.png` |
-| [Puppy](../Writeups/HTB-Machines/Puppy.md) | `/Images/puppy.htb/puppy-dpapi.png` | `images/puppy-dpapi.png` |
+| Note                                                   | Original reference                             | Restore destination relative to note   |
+|--------------------------------------------------------|------------------------------------------------|----------------------------------------|
+| [[Writeups/HTB-Machines/Voleur|Voleur]]           | `/Images/voleur/svc_ldap_to_restore_users.png` | `images/svc_ldap_to_restore_users.png` |
+| [[Writeups/HTB-Machines/Voleur|Voleur]]           | `/Images/voleur/generic-write-lacey.png`       | `images/generic-write-lacey.png`       |
+| [[Writeups/HTB-Machines/TombWatcher|TombWatcher]] | `/Images//TombWatcher.png`                     | `images/TombWatcher.png`               |
+| [[Writeups/HTB-Machines/TombWatcher|TombWatcher]] | `/Images/alfred-tombwatcher.png`               | `images/alfred-tombwatcher.png`        |
+| [[Writeups/HTB-Machines/TombWatcher|TombWatcher]] | `/Images/WriteSPN.png`                         | `images/WriteSPN.png`                  |
+| [[Writeups/HTB-Machines/TombWatcher|TombWatcher]] | `Images/infra-to-ansible.png`                  | `images/infra-to-ansible.png`          |
+| [[Writeups/HTB-Machines/TombWatcher|TombWatcher]] | `/Images/sam-to-john.png`                      | `images/sam-to-john.png`               |
+| [[Writeups/HTB-Machines/Puppy|Puppy]]             | `/Images/puppy.htb/puppy-to-developers.png`    | `images/puppy-to-developers.png`       |
+| [[Writeups/HTB-Machines/Puppy|Puppy]]             | `/Images/puppy.htb/puppy-dpapi.png`            | `images/puppy-dpapi.png`               |
+| [[Writeups/HTB-Machines/theFrizz|theFrizz]]       | `/Images/theFrizz/TheFrizz.png`                | `images/theFrizz.png`                  |
 
 ## Unavailable remote attachments
 
 All 62 unique GitHub attachment URLs returned HTTP 404 to the download request. Their original URLs remain linked at the exact screenshot positions in the notes. They could not be made available offline; an original export or accessible copy is needed. A 404 does not establish whether an attachment was deleted or requires different access.
 
-| Note | Unavailable image placements |
-| --- | --- |
-| [FILE-UPLOAD-ATTACKS](03-Initial-Access/Academy/BUG-BOUNTY-HUNTER/FILE-UPLOAD-ATTACKS.md) | 2 |
-| [WEB-APPLICATIONS](03-Initial-Access/Academy/BUG-BOUNTY-HUNTER/WEB-APPLICATIONS.md) | 1 |
-| [Administrator](../Writeups/HTB-Machines/Administrator.md) | 14 |
-| [Alert](../Writeups/HTB-Machines/Alert.md) | 9 |
-| [Chemistry](../Writeups/HTB-Machines/Chemistry.md) | 3 |
-| [Code](../Writeups/HTB-Machines/Code.md) | 3 |
-| [LinkVortex](../Writeups/HTB-Machines/LinkVortex.md) | 3 |
-| [Nocturnal](../Writeups/HTB-Machines/Nocturnal.md) | 1 |
-| [Planning](../Writeups/HTB-Machines/Planning.md) | 1 |
-| [Sightless](../Writeups/HTB-Machines/Sightless.md) | 11 |
-| [Support](../Writeups/HTB-Machines/Support.md) | 5 |
-| [UnderPass](../Writeups/HTB-Machines/UnderPass.md) | 9 |
+| Note                                                                | Unavailable image placements |
+|---------------------------------------------------------------------|------------------------------|
+| [[OSCP/03-Initial-Access/Web/File-Upload-Attacks|FILE-UPLOAD-ATTACKS]] | 2                            |
+| [[OSCP/03-Initial-Access/Web/Web-Applications|WEB-APPLICATIONS]]       | 1                            |
+| [[Writeups/HTB-Machines/Administrator|Administrator]]          | 14                           |
+| [[Writeups/HTB-Machines/Alert|Alert]]                          | 9                            |
+| [[Writeups/HTB-Machines/Chemistry|Chemistry]]                  | 3                            |
+| [[Writeups/HTB-Machines/Code|Code]]                            | 3                            |
+| [[Writeups/HTB-Machines/LinkVortex|LinkVortex]]                | 3                            |
+| [[Writeups/HTB-Machines/Nocturnal|Nocturnal]]                  | 1                            |
+| [[Writeups/HTB-Machines/Planning|Planning]]                    | 1                            |
+| [[Writeups/HTB-Machines/Sightless|Sightless]]                  | 11                           |
+| [[Writeups/HTB-Machines/Support|Support]]                      | 5                            |
+| [[Writeups/HTB-Machines/UnderPass|UnderPass]]                  | 9                            |
 
 ## Reconnected screenshots
 

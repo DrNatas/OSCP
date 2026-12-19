@@ -1,33 +1,38 @@
 ---
-title: "TARGET — practice notes"
-tags: [oscp, reporting, template]
+title: TARGET — practice notes
+description: Repeat this subsection for each transition.
+tags:
+  - oscp
+  - evidence
+  - reporting
+  - template
 ---
 
 # TARGET — practice notes
 
 ## Target and starting conditions
 
-| Field | Value |
-| --- | --- |
-| Date / session | |
-| IP / hostname / role | |
-| Objective | |
-| Starting access / supplied identity | |
-| Attacker VPN IP | |
-| Current access | |
-| Status / next action | |
+| Field                               | Value |
+|-------------------------------------|-------|
+| Date / session                      |       |
+| IP / hostname / role                |       |
+| Objective                           |       |
+| Starting access / supplied identity |       |
+| Attacker VPN IP                     |       |
+| Current access                      |       |
+| Status / next action                |       |
 
 ## Enumeration
 
 | Port / service | Observation / evidence | Hypothesis | Next test |
-| --- | --- | --- | --- |
-| | | | |
+|----------------|------------------------|------------|-----------|
+|                |                        |            |           |
 
 ## Attempt log
 
 | Time | Identity / execution host | Command or evidence path | Result | Next action |
-| --- | --- | --- | --- | --- |
-| | | | | |
+|------|---------------------------|--------------------------|--------|-------------|
+|      |                           |                          |        |             |
 
 ## Initial access
 
@@ -51,8 +56,8 @@ Repeat this subsection for each transition.
 ## Credentials and internal access
 
 | Identity | Source / private evidence path | Validated host/service | Rights |
-| --- | --- | --- | --- |
-| | | | |
+|----------|--------------------------------|------------------------|--------|
+|          |                                |                        |        |
 
 - Internal networks / listeners:
 - Tunnel endpoints and routes:
@@ -60,10 +65,10 @@ Repeat this subsection for each transition.
 
 ## Proof and reporting
 
-| Objective | Identity | Screenshot path | Proof recorded/submitted | Report complete |
-| --- | --- | --- | --- | --- |
-| Initial access | | | | |
-| Privileged access | | | | |
+| Objective         | Identity | Screenshot path | Proof recorded/submitted | Report complete |
+|-------------------|----------|-----------------|--------------------------|-----------------|
+| Initial access    |          |                 |                          |                 |
+| Privileged access |          |                 |                          |                 |
 
 Add images only after saving them beside this note. Example syntax: `![Initial access](images/01-initial-access.png)`.
 
@@ -81,6 +86,6 @@ Add images only after saving them beside this note. Example syntax: `![Initial a
 - What to check sooner next time:
 - Remaining uncertainty:
 
-[Practice workflow](../../../README.md#practice-exam-workflow) · [Evidence checklist](../README.md)
+[[README#Practice exam workflow|Practice workflow]] · [[OSCP/08-Evidence-and-Reporting/README|Evidence checklist]]
 
 When copying this template to another folder, update the two navigation links above relative to the new note.

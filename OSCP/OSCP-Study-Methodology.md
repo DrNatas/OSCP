@@ -1,89 +1,100 @@
 ---
-title: OSCP Study Methodology
+title: OSCP study methodology
 description: Three-phase approach to passing OSCP using this vault
-tags: [oscp, methodology, study-guide, planning]
+tags:
+  - oscp
+  - methodology
+  - study-guide
+  - planning
 ---
 
-# OSCP Study Methodology
+# OSCP study methodology
 
 > A structured three-phase approach to mastering penetration testing and passing the OSCP exam using this integrated vault.
 
-> Navigation note: use the [main guide](README.md) for the current assessment workflow and the [technique index](00-TECHNIQUE-INDEX.md) for reusable attack patterns. This study-plan page is for pacing and review, not a second command reference.
+> Navigation note: use the [[OSCP/README|main guide]] for the current assessment workflow and the [[OSCP/00-TECHNIQUE-INDEX|technique index]] for reusable attack patterns. This study-plan page is for pacing and review, not a second command reference.
 
 ---
 
-##  Overview
+## Overview
 
 **Goal:** Prepare for the current OSCP+ exam (70 points out of 100 to pass)
-**Timeline:** 3-9 months (depending on starting level)  
+**Timeline:** 3-9 months (depending on starting level)<br>
 **Format:** Three standalone targets worth 20 points each and one three-machine Active Directory set worth 40 points
 **Time Limit:** 23 hours and 45 minutes for the exam, followed by 24 hours for report submission
 
-For the current rules, proof requirements, and report format, use the [repository README](../README.md#exam-rules) and the linked official guide. This study plan is for pacing and review.
+For the current rules, proof requirements, and report format, use the [[README#Exam rules|repository README]] and the linked official guide. This study plan is for pacing and review.
 
 ---
 
-##  PHASE 1: LEARN (Weeks 1-4)
+## PHASE 1: LEARN (weeks 1-4)
 
 ### Objective
+
 Build foundational knowledge of reconnaissance and exploitation techniques
 
-### Study Path
+### Study path
 
-#### Week 1-2: Enumeration Fundamentals
-1. **Read:** [[OSCP/02-Enumeration/Enumeration/Web-Enumeration|Web Enumeration]]
+#### Week 1-2: enumeration fundamentals
+
+1. **Read:** [[OSCP/02-Enumeration/Web-Enumeration|Web Enumeration]]
    - DNS enumeration (nslookup, dig, fierce)
    - Directory scanning (ffuf, feroxbuster)
    - Service fingerprinting (nmap, Nuclei)
-   
+<br>
 2. **Read:** [[OSCP/04-Linux-Escalation/README|Linux Enumeration and escalation]]
    - Port scanning methodology
    - Service detection
    - Common ports and services
 
-3. **Reference:** [[OSCP/Tools-Reference/00-Tools-Index|Tools Index]]
+3. **Reference:** [[OSCP/Reference/Tools-Catalog|Tools Index]]
    - Bookmark key tools
    - Understand tools available
    - Check installation requirements
 
-#### Week 3-4: Basic Exploitation
-1. **Study:** [[OSCP/03-Initial-Access/Techniques/Web/SQL-Injection-Path|SQL Injection]]
+#### Week 3-4: basic exploitation
+
+1. **Study:** [[OSCP/03-Initial-Access/Web/01-SQL-Injection-Path|SQL Injection]]
    - Union-based SQLi
    - Blind SQLi
    - Time-based detection
 
-2. **Study:** [[OSCP/03-Initial-Access/Techniques/Web/03-File-Upload-and-Execution|File Upload Attacks]]
+2. **Study:** [[OSCP/03-Initial-Access/Web/03-File-Upload-and-Execution|File Upload Attacks]]
    - File type bypass techniques
    - Shell upload methodology
    - Extension bypass tricks
 
-3. **Study:** [[OSCP/04-Linux-Escalation/Techniques/Linux/04-Linux-Privilege-Escalation|Linux PrivEsc]]
+3. **Study:** [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation|Linux PrivEsc]]
    - SUID binaries abuse
    - Sudo misconfiguration
    - Kernel exploits
    - Capabilities abuse
 
 ### Deliverables
+
 - [ ] Understand nmap scan workflow
 - [ ] Can identify 5+ web vulnerabilities manually
 - [ ] Know 3+ PrivEsc vectors for Linux
 - [ ] Have tools installed and tested
 
 ### Resources
-- [[OSCP/Tools-Reference/00-Tools-Index|Information Gathering Tools]]
-- [[OSCP/Tools-Reference/00-Tools-Index|Web Fuzzing Tools]]
+
+- [[OSCP/Reference/Tools-Catalog|Information Gathering Tools]]
+- [[OSCP/Reference/Tools-Catalog|Web Fuzzing Tools]]
 - [[OSCP/Reference/Shells|Reverse Shell Payloads]]
 
 ---
 
-##  PHASE 2: PRACTICE (Weeks 5-20)
+## PHASE 2: PRACTICE (weeks 5-20)
 
 ### Objective
+
 Develop exploitation skills through hands-on machine solving
 
-### Study Path
+### Study path
 
-#### Stage 1: Easy Machines (Weeks 5-8)
+#### Stage 1: easy machines (weeks 5-8)
+
 **Goal:** Gain confidence with basic exploitation chains
 
 1. **Easy HTB Machines:**
@@ -98,7 +109,8 @@ Develop exploitation skills through hands-on machine solving
    - [ ] Compare your approach with provided writeup
    - [ ] Note techniques used and lessons learned
 
-#### Stage 2: Medium Machines (Weeks 9-14)
+#### Stage 2: medium machines (weeks 9-14)
+
 **Goal:** Handle multi-step exploitation chains
 
 1. **Medium HTB Machines:**
@@ -108,11 +120,12 @@ Develop exploitation skills through hands-on machine solving
    - [[Writeups/HTB-Machines/Chemistry|Chemistry]]
 
 2. **New Techniques:**
-   - Study [[OSCP/03-Initial-Access/Techniques/Web/02-Web-Discovery-and-Access-Control|SSTI entry points]]
-   - Study [[OSCP/03-Initial-Access/Techniques/Web/02-Web-Discovery-and-Access-Control|RCE methods]]
-   - Study [[OSCP/07-Pivoting/Post-Exploitation/00-Post-Exploitation-Index|Post-Exploitation]]
+   - Study [[OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control|SSTI entry points]]
+   - Study [[OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control|RCE methods]]
+   - Study [[OSCP/07-Pivoting/08-Pivoting-and-Lateral-Movement|Post-Exploitation]]
 
-#### Stage 3: Hard Machines (Weeks 15-20)
+#### Stage 3: hard machines (weeks 15-20)
+
 **Goal:** Master complex exploitation and AD attacks
 
 1. **Hard HTB Machines:**
@@ -124,14 +137,14 @@ Develop exploitation skills through hands-on machine solving
    - [[Writeups/HTB-Machines/Sightless|Sightless]]
 
 2. **Advanced Topics:**
-   - [[OSCP/02-Enumeration/Enumeration/Active-Directory|Active Directory Enumeration]]
-   - [[OSCP/06-Active-Directory/Techniques/Active-Directory/06-AD-Identity-and-ACL-Abuse|AD Attacks]]
-   - [[OSCP/07-Pivoting/Techniques/Cross-Platform/08-Pivoting-and-Lateral-Movement|Lateral Movement]]
+   - [[OSCP/06-Active-Directory/01-AD-Enumeration|Active Directory Enumeration]]
+   - [[OSCP/06-Active-Directory/02-AD-Identity-and-ACL-Abuse|AD Attacks]]
+   - [[OSCP/07-Pivoting/08-Pivoting-and-Lateral-Movement|Lateral Movement]]
    - [[OSCP/Reference/Active-Directory|NTLM Relay]]
 
-### Methodology: How to Solve Each Machine
+### Methodology: how to solve each machine
 
-```
+```bash
 1. RECON (30 min)
     Nmap scan (all ports, all services)
     Record findings in writeup
@@ -139,7 +152,7 @@ Develop exploitation skills through hands-on machine solving
 
 2. ENUMERATION (60-90 min)
     Deep dive on each open port
-    Use appropriate [[OSCP/Tools-Reference/00-Tools-Index|tools]]
+    Use appropriate [[OSCP/Reference/Tools-Catalog|tools]]
     Fuzz parameters and endpoints
     Document all findings
 
@@ -163,6 +176,7 @@ Develop exploitation skills through hands-on machine solving
 ```
 
 ### Deliverables
+
 - [ ] Complete 4 Easy machines with writeups
 - [ ] Complete 4 Medium machines with writeups
 - [ ] Complete 6 Hard machines with writeups
@@ -172,15 +186,17 @@ Develop exploitation skills through hands-on machine solving
 
 ---
 
-##  PHASE 3: MASTER (Weeks 21-28)
+## PHASE 3: MASTER (weeks 21-28)
 
 ### Objective
+
 Prepare for exam conditions and master complex scenarios
 
-### Preparation Tasks
+### Preparation tasks
 
-#### Week 21: Exam Rules & Restrictions
-1. **Read:** [Exam rules](../README.md#exam-rules)
+#### Week 21: exam rules & restrictions
+
+1. **Read:** [[README#Exam rules|Exam rules]]
    - No automatic SQLi tools in exam
    - Metasploit modules and Meterpreter are restricted to one target
    - Manual exploitation required
@@ -191,7 +207,8 @@ Prepare for exam conditions and master complex scenarios
    - Solve 1+ machine WITHOUT sqlmap
    - Manually create all exploits
 
-#### Week 22-23: Timed Challenges
+#### Week 22-23: timed challenges
+
 1. **Self-Challenge:**
    - Pick 3 random hard machines
    - Set a timebox that fits the chosen practice machines
@@ -203,7 +220,8 @@ Prepare for exam conditions and master complex scenarios
    - Techniques that worked/failed
    - Tools that proved invaluable
 
-#### Week 24-25: AD & Windows Focus
+#### Week 24-25: AD & Windows focus
+
 1. **Multi-Machine Scenarios:**
    - [[Writeups/HTB-Machines/Administrator|Administrator]] (AD machine)
    - Practice chaining machines together
@@ -211,13 +229,14 @@ Prepare for exam conditions and master complex scenarios
    - Practice persistence mechanisms
 
 2. **Windows PrivEsc Deep Dive:**
-   - [[OSCP/05-Windows-Escalation/Techniques/Windows/05-Windows-Privilege-Escalation|Windows PrivEsc]]
-   - [[OSCP/06-Active-Directory/Techniques/Active-Directory/06-AD-Identity-and-ACL-Abuse|AD Attacks]]
+   - [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation|Windows PrivEsc]]
+   - [[OSCP/06-Active-Directory/02-AD-Identity-and-ACL-Abuse|AD Attacks]]
    - [[OSCP/Reference/Credentials|Credential Harvesting]]
 
-#### Week 26-28: Final Prep
+#### Week 26-28: final prep
+
 1. **Review Phase:**
-   - Re-read [[OSCP/02-Enumeration/Enumeration/Web-Enumeration|enumeration techniques]]
+   - Re-read [[OSCP/02-Enumeration/Web-Enumeration|enumeration techniques]]
    - Review your hardest writeups
    - Study your "Lessons Learned" from machines
 
@@ -234,6 +253,7 @@ Prepare for exam conditions and master complex scenarios
    - Timeline of all actions
 
 ### Deliverables
+
 - [ ] Pass mock exam (≥70 points under the current scoring model)
 - [ ] Complete 1 machine WITHOUT Metasploit
 - [ ] Complete 1 machine WITHOUT automatic tools
@@ -243,55 +263,61 @@ Prepare for exam conditions and master complex scenarios
 
 ---
 
-##  Success Metrics
+## Success metrics
 
-### Phase 1 Completion
- Understand reconnaissance workflow  
- Know 5+ web vulnerability types  
- Know 5+ privilege escalation vectors  
- Can use [[OSCP/Tools-Reference/00-Tools-Index|key tools]]
+### Phase 1 completion
 
-### Phase 2 Completion
- Complete 14 machines with writeups  
+ Understand reconnaissance workflow<br>
+ Know 5+ web vulnerability types<br>
+ Know 5+ privilege escalation vectors<br>
+ Can use [[OSCP/Reference/Tools-Catalog|key tools]]
+
+### Phase 2 completion
+
+ Complete 14 machines with writeups<br>
  Can work both standalone targets and multi-machine Active Directory sets
- Understand AD attack chains  
- Can write technical documentation  
+ Understand AD attack chains<br>
+ Can write technical documentation<br>
 
-### Phase 3 Completion (Ready for Exam)
+### Phase 3 completion (ready for exam)
+
  Pass mock exam (≥70 points under the current scoring model)
- No tool dependency anxiety  
- Confident in manual exploitation  
- Professional report quality  
+ No tool dependency anxiety<br>
+ Confident in manual exploitation<br>
+ Professional report quality<br>
 
 ---
 
-##  Daily Routine
+## Daily routine
 
-### Learning Days (Phase 1)
-```
+### Learning days (phase 1)
+
+```text
 Morning (2h):     Read [[OSCP/00-TECHNIQUE-INDEX|technique]] + take notes
 Afternoon (2h):   Set up tools & practice commands
 Evening (1h):     Review and link to vault
 ```
 
-### Practice Days (Phase 2)
-```
+### Practice days (phase 2)
+
+```text
 Morning (3h):     Machine recon & enumeration
 Afternoon (3h):   Exploitation attempts
 Evening (2h):     Documentation & reflection
 ```
 
-### Challenge Days (Phase 3)
-```
+### Challenge days (phase 3)
+
+```text
 Full Day (8h):    Timed machine challenges
 Evening (2h):     Report writing & review
 ```
 
 ---
 
-##  Quick Reference: Machine Difficulty Progression
+## Quick reference: machine difficulty progression
 
-```
+```text
 BEGINNER
   ↓ (Easy Machines: 1-4)
 INTERMEDIATE  
@@ -305,33 +331,38 @@ EXAM READY
 
 ---
 
-##  Tips for Success
+## Tips for success
 
 ### Enumeration
+
 - Always run full port scan (-p-) first
 - Use Nuclei for quick vulnerability scanning
 - Manually verify every automated finding
 - Document ALL open ports and services
 
 ### Exploitation
+
 - Try simple vulnerabilities first (common misconfigs)
 - Manual exploitation > automated tools
 - Always verify with multiple proof methods
 - Document every command and output
 
-### Privilege Escalation
+### Privilege escalation
+
 - Enumerate fully before attempting PrivEsc
 - Check: sudo -l, SUID binaries, writable files, cron jobs
-- Use [[OSCP/Tools-Reference/00-Tools-Index|PrivEsc tools]]
+- Use [[OSCP/Reference/Tools-Catalog|PrivEsc tools]]
 - Understand WHY each technique works
 
-### Time Management
+### Time management
+
 - Allocate time according to the assigned objectives and point values
 - If using Metasploit or Meterpreter, choose one target before using restricted modules or payloads
 - Don't waste time on dead ends (move on after 30 min)
 - Keep running timer to track pace
 
 ### Reporting
+
 - Take screenshots WITH annotations
 - Include command execution proofs
 - Show full exploitation path with timeline
@@ -339,16 +370,16 @@ EXAM READY
 
 ---
 
-##  Related Resources
+## Related resources
 
 - [[OSCP/README|Main OSCP Guide]]
-- [Exam Rules & Restrictions](../README.md#exam-rules)
+- [[README#Exam rules|Exam Rules & Restrictions]]
    - [[Writeups/00-HTB-Solutions-Index|All HTB Machines]]
-- [[OSCP/03-Initial-Access/Academy/00-Academy-Index|Academy Materials]]
-- [[OSCP/OSCP-Methodology-Canvas|Methodology Canvas (Visual)]]
+- [[OSCP/Reference/00-Study-Topics|Study topics]]
+- [[OSCP/OSCP-Methodology-Canvas.canvas|Methodology Canvas (Visual)]]
 
 ---
 
-**Version:** 1.0  
-**Last Updated:** 2026-10-07  
+**Version:** 1.0<br>
+**Last Updated:** 2026-10-07<br>
 **Success Rate:** Follows proven OSCP study path

@@ -1,26 +1,30 @@
 ---
-title: Vulnerability Findings Template
+title: Vulnerability findings template
 description: Document individual vulnerabilities and findings
-tags: [template, findings, oscp]
+tags:
+  - template
+  - findings
+  - oscp
+  - evidence
+  - reporting
 ---
 
-# Vulnerability Findings Template
+# Vulnerability findings template
 
-> [!info]
 > Use this template to document individual vulnerabilities discovered during testing. Useful for reports and audit documentation.
 
 ---
 
-## Vulnerability Information
+## Vulnerability information
 
-| Field | Value |
-|-------|-------|
-| **Title** | Vulnerability Name |
-| **CVE** | CVE-XXXX-XXXXX (if applicable) |
-| **Type** | [SQL Injection](../../Reference/Databases.md#sql-injection) / [PrivEsc](../../Reference/Windows.md#windows-privilege-escalation) / etc. |
-| **Severity** | Critical / High / Medium / Low |
-| **Status** | Verified / Exploited / Patched |
-| **Date Discovered** | YYYY-MM-DD |
+| Field               | Value                                                                                                                                   |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------|
+| **Title**           | Vulnerability Name                                                                                                                      |
+| **CVE**             | CVE-XXXX-XXXXX (if applicable)                                                                                                          |
+| **Type**            | [[OSCP/Reference/Databases#SQL Injection|SQL Injection]] / [[OSCP/Reference/Windows#Windows Privilege Escalation|PrivEsc]] / etc. |
+| **Severity**        | Critical / High / Medium / Low                                                                                                          |
+| **Status**          | Verified / Exploited / Patched                                                                                                          |
+| **Date Discovered** | YYYY-MM-DD                                                                                                                              |
 
 ---
 
@@ -30,11 +34,11 @@ tags: [template, findings, oscp]
 
 What is this vulnerability and how does it work?
 
-### Root Cause
+### Root cause
 
 Why does this vulnerability exist? What coding/configuration mistake led to it?
 
-### Affected Component
+### Affected component
 
 - **Application/Service**: [Name] [Version]
 - **File/Function**: [Path/Name]
@@ -43,13 +47,13 @@ Why does this vulnerability exist? What coding/configuration mistake led to it?
 
 ---
 
-## Impact Assessment
+## Impact assessment
 
 ### Confidentiality
 
 **Impact Level:** None / Low / Medium / High / Critical
 
-**Details:** 
+**Details:**
 What data can be accessed or leaked?
 
 ### Integrity
@@ -66,13 +70,13 @@ What data can be modified or corrupted?
 **Details:**
 Can the system be made unavailable or resources exhausted?
 
-### Business Impact
+### Business impact
 
 What is the real-world impact to the organization?
 
 ---
 
-## Proof of Concept
+## Proof of concept
 
 ### Prerequisites
 
@@ -80,29 +84,29 @@ What is the real-world impact to the organization?
 - [ ] Exploitation/... knowledge required
 - [ ] Tools: [List tools needed]
 
-### Step-by-Step Exploitation
+### Step-by-step exploitation
 
-#### Step 1: [First Stage]
+#### Step 1: [first stage]
 
-```bash
+```text
 $ [command]
 $ [output]
 ```
 
 Explanation: What does this step accomplish?
 
-#### Step 2: [Second Stage]
+#### Step 2: [second stage]
 
-```bash
+```text
 $ [command]
 $ [output]
 ```
 
 Explanation: What does this step accomplish?
 
-#### Step 3: [Exploitation]
+#### Step 3: [exploitation]
 
-```bash
+```text
 $ [command]
 $ [output - proof of exploitation]
 ```
@@ -115,20 +119,20 @@ Explanation: How does this demonstrate the vulnerability?
 
 ### Screenshots
 
-> [!tip] Attach screenshots showing
+> Attach screenshots showing:
 > - The vulnerable input/parameter
 > - The successful exploitation
 > - The impact (data accessed, command executed, etc.)
 
-### Command Output
+### Command output
 
-```
+```text
 [Paste relevant output demonstrating the vulnerability]
 ```
 
 ### Logs
 
-```
+```text
 [Security logs, application logs, or system logs showing exploitation]
 ```
 
@@ -136,7 +140,7 @@ Explanation: How does this demonstrate the vulnerability?
 
 ## Remediation
 
-### Recommended Fix
+### Recommended fix
 
 **Priority:** Immediate / High / Medium / Low
 
@@ -144,9 +148,9 @@ Explanation: How does this demonstrate the vulnerability?
 
 What is the correct way to fix this vulnerability?
 
-### Implementation Details
+### Implementation details
 
-```
+```text
 Code snippet or configuration change needed
 ```
 
@@ -172,12 +176,12 @@ How to test that the fix is effective?
 - [Framework security guide]
 - [OWASP Top 10](https://owasp.org/www-project-top-ten/)
 
-### Tools & Resources
+### Tools & resources
 
 - Tool Name — Used for exploitation
 - Technique Name — Related technique
 
-### External References
+### External references
 
 - [CVE Database](https://cve.mitre.org/)
 - [Exploit Database](https://www.exploit-db.com/)
@@ -185,24 +189,24 @@ How to test that the fix is effective?
 
 ---
 
-## Similar Vulnerabilities
+## Similar vulnerabilities
 
 Have you seen this pattern before? Link to related findings:
 
-- Machine 1 — Similar [SQLi](../../Reference/Databases.md#sql-injection) vulnerability
+- Machine 1 — Similar [[OSCP/Reference/Databases#SQL Injection|SQLi]] vulnerability
 - Machine 2 — Different exploitation vector, same root cause
 
 ---
 
-## Notes & Observations
+## Notes & observations
 
-### Interesting Details
+### Interesting details
 
 - Detail 1: [Why this is notable]
 - Detail 2: [Unexpected behavior]
 - Detail 3: [Potential for escalation]
 
-### Defense Evasion Observations
+### Defense evasion observations
 
 Did the target have any detection or prevention mechanisms?
 
@@ -214,16 +218,16 @@ Did the target have any detection or prevention mechanisms?
 
 ## Metadata
 
-| Field | Value |
-|-------|-------|
-| **Tester** | Your Name |
-| **Organization** | [Your org] |
-| **Target** | [Machine/Application name] |
+| Field               | Value                                                |
+|---------------------|------------------------------------------------------|
+| **Tester**          | Your Name                                            |
+| **Organization**    | [Your org]                                           |
+| **Target**          | [Machine/Application name]                           |
 | **Assessment Type** | Penetration Test / Code Review / Configuration Audit |
-| **Duration** | [How long testing took] |
-| **Status** | Open / Resolved / Accepted Risk |
+| **Duration**        | [How long testing took]                              |
+| **Status**          | Open / Resolved / Accepted Risk                      |
 
 ---
 
-**Template Version**: 1.0  
+**Template Version**: 1.0<br>
 **Last Updated**: 2026-10-07

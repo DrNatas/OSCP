@@ -1,41 +1,51 @@
 ---
-title: OSCP Technique Index
-description: Reusable attack patterns connected to methodology, references, and HTB evidence
-tags: [oscp, techniques, index, htb]
+title: OSCP technique index
+description: Reusable attack patterns connected to methodology, references, and HTB
+  evidence
+tags:
+  - oscp
+  - techniques
+  - index
+  - htb
 ---
 
 # OSCP technique index
 
-Use this folder after [enumeration](02-Enumeration/README.md) gives you an observation. Each page explains the prerequisite chain and points to a worked HTB example. Use the [reference index](Reference/00-Reference-Index.md) only after choosing the technique.
+Use this folder after [[OSCP/02-Enumeration/README|enumeration]] gives you an observation. Each page explains the prerequisite chain and points to a worked HTB example. Use the [[OSCP/Reference/00-Reference-Index|reference index]] only after choosing the technique.
 
 ## OS-oriented layout
 
-| Folder | Use it for | Start here |
-| --- | --- | --- |
-| [Linux](04-Linux-Escalation/Techniques/Linux/04-Linux-Privilege-Escalation.md) | Linux shells, containers, sudo, SUID, services, and root escalation | [Linux privilege escalation](04-Linux-Escalation/Techniques/Linux/04-Linux-Privilege-Escalation.md) |
-| [Windows](05-Windows-Escalation/Techniques/Windows/05-Windows-Privilege-Escalation.md) | Windows shells, services, tasks, DLLs, installers, tokens, and SYSTEM escalation | [Windows privilege escalation](05-Windows-Escalation/Techniques/Windows/05-Windows-Privilege-Escalation.md) |
-| [Active-Directory](06-Active-Directory/Techniques/Active-Directory/06-AD-Identity-and-ACL-Abuse.md) | Domain identity, ACLs, Kerberos, certificates, and delegation | [AD identity and ACL abuse](06-Active-Directory/Techniques/Active-Directory/06-AD-Identity-and-ACL-Abuse.md) |
-| [Web](03-Initial-Access/Techniques/Web/02-Web-Discovery-and-Access-Control.md) | HTTP discovery, authorization, uploads, command injection, and SQL injection | [Web discovery and access control](03-Initial-Access/Techniques/Web/02-Web-Discovery-and-Access-Control.md) |
-| [Cross-Platform](02-Enumeration/Techniques/Cross-Platform/01-Recon-and-Service-Enumeration.md) | Reconnaissance, service mapping, pivoting, and techniques that span operating systems | [Recon and service enumeration](02-Enumeration/Techniques/Cross-Platform/01-Recon-and-Service-Enumeration.md) |
+| Folder                                                                  | Use it for                                                                            | Start here                                                                                       |
+|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
+| [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation|Linux]]           | Linux shells, containers, sudo, SUID, services, and root escalation                   | [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation|Linux privilege escalation]]               |
+| [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation|Windows]]     | Windows shells, services, tasks, DLLs, installers, tokens, and SYSTEM escalation      | [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation|Windows privilege escalation]]         |
+| [[OSCP/06-Active-Directory/02-AD-Identity-and-ACL-Abuse|Active-Directory]] | Domain identity, ACLs, Kerberos, certificates, and delegation                         | [[OSCP/06-Active-Directory/02-AD-Identity-and-ACL-Abuse|AD identity and ACL abuse]]                 |
+| [[OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control|Web]]     | HTTP discovery, authorization, uploads, command injection, and SQL injection          | [[OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control|Web discovery and access control]] |
+| [[OSCP/02-Enumeration/01-Recon-and-Service-Enumeration|Cross-Platform]]    | Reconnaissance, service mapping, pivoting, and techniques that span operating systems | [[OSCP/02-Enumeration/01-Recon-and-Service-Enumeration|Recon and service enumeration]]              |
 
 ## Core technique notes
 
-| Technique family | Start here | HTB evidence |
-| --- | --- | --- |
-| Recon and service enumeration | [Recon and service enumeration](02-Enumeration/Techniques/Cross-Platform/01-Recon-and-Service-Enumeration.md) | [MonitorsFour](../Writeups/HTB-Machines/MonitorsFour-Writeup.md), [NanoCorp](../Writeups/HTB-Machines/NanoCorp-Writeup.md), [Logging](../Writeups/HTB-Machines/Logging-Writeup.md) |
-| Web discovery and access control | [Web discovery and access control](03-Initial-Access/Techniques/Web/02-Web-Discovery-and-Access-Control.md) | [Facts](../Writeups/HTB-Machines/Facts-Writeup.md), [MonitorsFour](../Writeups/HTB-Machines/MonitorsFour-Writeup.md), [CCTV](../Writeups/HTB-Machines/CCTV-Writeup.md), [Reactor](../Writeups/HTB-Machines/Reactor-Writeup.md) |
-| File upload and execution | [File upload and execution](03-Initial-Access/Techniques/Web/03-File-Upload-and-Execution.md) | [NanoCorp](../Writeups/HTB-Machines/NanoCorp-Writeup.md), [Checkpoint](../Writeups/HTB-Machines/Checkpoint-Writeup.md), [Logging](../Writeups/HTB-Machines/Logging-Writeup.md) |
-| Linux privilege escalation | [Linux privilege escalation](04-Linux-Escalation/Techniques/Linux/04-Linux-Privilege-Escalation.md) | [Facts](../Writeups/HTB-Machines/Facts-Writeup.md), [MonitorsFour](../Writeups/HTB-Machines/MonitorsFour-Writeup.md) |
-| Windows privilege escalation | [Windows privilege escalation](05-Windows-Escalation/Techniques/Windows/05-Windows-Privilege-Escalation.md) | [Logging](../Writeups/HTB-Machines/Logging-Writeup.md), [NanoCorp](../Writeups/HTB-Machines/NanoCorp-Writeup.md) |
-| AD identity and ACL abuse | [AD identity and ACL abuse](06-Active-Directory/Techniques/Active-Directory/06-AD-Identity-and-ACL-Abuse.md) | [Logging](../Writeups/HTB-Machines/Logging-Writeup.md), [NanoCorp](../Writeups/HTB-Machines/NanoCorp-Writeup.md), [Checkpoint](../Writeups/HTB-Machines/Checkpoint-Writeup.md) |
-| Kerberos, certificates, and delegation | [Kerberos, certificates, and delegation](06-Active-Directory/Techniques/Active-Directory/07-Kerberos-Certificates-and-Delegation.md) | [Pirate](../Writeups/HTB-Machines/Pirate-Writeup.md), [Logging](../Writeups/HTB-Machines/Logging-Writeup.md), [Checkpoint](../Writeups/HTB-Machines/Checkpoint-Writeup.md) |
-| Pivoting and lateral movement | [Pivoting and lateral movement](07-Pivoting/Techniques/Cross-Platform/08-Pivoting-and-Lateral-Movement.md) | [Pirate](../Writeups/HTB-Machines/Pirate-Writeup.md), [NanoCorp](../Writeups/HTB-Machines/NanoCorp-Writeup.md) |
+| Technique family                       | Start here                                                                                               | HTB evidence                                                                                                                                                                                                                   |
+|----------------------------------------|----------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Recon and service enumeration          | [[OSCP/02-Enumeration/01-Recon-and-Service-Enumeration|Recon and service enumeration]]                      | [[Writeups/HTB-Machines/MonitorsFour-Writeup|MonitorsFour]], [[Writeups/HTB-Machines/NanoCorp-Writeup|NanoCorp]], [[Writeups/HTB-Machines/Logging-Writeup|Logging]]                                             |
+| Web discovery and access control       | [[OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control|Web discovery and access control]]         | [[Writeups/HTB-Machines/Facts-Writeup|Facts]], [[Writeups/HTB-Machines/MonitorsFour-Writeup|MonitorsFour]], [[Writeups/HTB-Machines/CCTV-Writeup|CCTV]], [[Writeups/HTB-Machines/Reactor-Writeup|Reactor]] |
+| File upload and execution              | [[OSCP/03-Initial-Access/Web/03-File-Upload-and-Execution|File upload and execution]]                       | [[Writeups/HTB-Machines/NanoCorp-Writeup|NanoCorp]], [[Writeups/HTB-Machines/Checkpoint-Writeup|Checkpoint]], [[Writeups/HTB-Machines/Logging-Writeup|Logging]]                                                 |
+| Linux privilege escalation             | [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation|Linux privilege escalation]]                       | [[Writeups/HTB-Machines/Facts-Writeup|Facts]], [[Writeups/HTB-Machines/MonitorsFour-Writeup|MonitorsFour]]                                                                                                           |
+| Windows privilege escalation           | [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation|Windows privilege escalation]]                 | [[Writeups/HTB-Machines/Logging-Writeup|Logging]], [[Writeups/HTB-Machines/NanoCorp-Writeup|NanoCorp]]                                                                                                               |
+| AD identity and ACL abuse              | [[OSCP/06-Active-Directory/02-AD-Identity-and-ACL-Abuse|AD identity and ACL abuse]]                         | [[Writeups/HTB-Machines/Logging-Writeup|Logging]], [[Writeups/HTB-Machines/NanoCorp-Writeup|NanoCorp]], [[Writeups/HTB-Machines/Checkpoint-Writeup|Checkpoint]]                                                 |
+| Kerberos, certificates, and delegation | [[OSCP/06-Active-Directory/03-Kerberos-Certificates-and-Delegation|Kerberos, certificates, and delegation]] | [[Writeups/HTB-Machines/Pirate-Writeup|Pirate]], [[Writeups/HTB-Machines/Logging-Writeup|Logging]], [[Writeups/HTB-Machines/Checkpoint-Writeup|Checkpoint]]                                                     |
+| Pivoting and lateral movement          | [[OSCP/07-Pivoting/08-Pivoting-and-Lateral-Movement|Pivoting and lateral movement]]                         | [[Writeups/HTB-Machines/Pirate-Writeup|Pirate]], [[Writeups/HTB-Machines/NanoCorp-Writeup|NanoCorp]]                                                                                                                 |
 
 ## Specialist notes and checklists
 
-- [SQL injection attack path](03-Initial-Access/Techniques/Web/SQL-Injection-Path.md) — focused web/database path.
-- [Enumeration checklist](02-Enumeration/Techniques/Cross-Platform/Enum-Checklist.md) — compact first-pass checklist; use the [recon technique](02-Enumeration/Techniques/Cross-Platform/01-Recon-and-Service-Enumeration.md) for reasoning.
-- [Linux privilege escalation checklist](04-Linux-Escalation/Techniques/Linux/Linux-Privesc-Checklist.md) — legacy command-heavy checklist; use [Linux privilege escalation](04-Linux-Escalation/Techniques/Linux/04-Linux-Privilege-Escalation.md) as the canonical technique note.
+- [[OSCP/03-Initial-Access/Web/01-SQL-Injection-Path|SQL injection attack path]] — focused web/database path.
+- [[OSCP/03-Initial-Access/Web/04-Command-Injection|Command injection]] — input that reaches a shell.
+- [[OSCP/03-Initial-Access/Web/05-LFI-RFI-to-RCE|LFI and RFI to RCE]] — file inclusion and path traversal to execution.
+- [[OSCP/03-Initial-Access/Web/06-SSTI|SSTI]] — server-side template injection, engine by engine.
+- [[OSCP/03-Initial-Access/Service-Exploitation|Service and version exploitation]] — searchsploit/CVE workflow and exploit vetting.
+- [[OSCP/03-Initial-Access/Credential-Attacks|Credential attacks]] — default creds, brute force, and spraying for initial access.
+- [[OSCP/02-Enumeration/Enum-Checklist|Enumeration checklist]] — compact first-pass checklist; use the [[OSCP/02-Enumeration/01-Recon-and-Service-Enumeration|recon technique]] for reasoning.
+- [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist|Linux privilege escalation checklist]] — legacy command-heavy checklist; use [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation|Linux privilege escalation]] as the canonical technique note.
 
 ## Decision path
 
@@ -52,14 +62,12 @@ New service or host
 
 ## Technique note standard
 
-When adding a technique, include:
+Use the same quick-scan order for every technical note:
 
-- trigger/observation;
-- prerequisite chain;
-- validation test;
-- execution outline;
-- identity or boundary crossed;
-- evidence and cleanup;
-- at least one link to a machine writeup.
+1. **When to use:** describe the observation that makes the technique relevant.
+2. **Workflow:** cover prerequisites, validation, execution, and proof in that order.
+3. **Commands:** use copyable examples with angle-bracket placeholders for target-specific values.
+4. **Common pitfalls:** record likely failure points, alternatives, and stop conditions where relevant.
+5. **Related notes:** link to command references, local resources, and a worked machine write-up when one exists.
 
-The old `01-MASTER-REFERENCE.md`, `02-ACTIVE-DIRECTORY-COMPLETE.md`, and `03-WINDOWS-EXPLOITATION.md` files are retained as historical references. They are intentionally not the primary navigation path because their command and technique coverage overlaps the canonical pages above.
+Every note has YAML frontmatter with a title, description, and tags. Make the title match the page's single top-level heading in sentence case. Use second- and third-level headings, language-labeled code fences, hyphen bullets, wikilinks for vault notes, and Markdown links for external sites.
