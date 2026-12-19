@@ -1,0 +1,93 @@
+filters:
+  and:
+    - note.note_kind == "Lab"
+    - note.practice_session != null
+properties:
+  file.name:
+    displayName: Machine
+  note.practice_session:
+    displayName: Pair
+  note.comparison_case:
+    displayName: Compare with
+  note.platform:
+    displayName: Platform
+  note.completion:
+    displayName: Source result
+  note.review:
+    displayName: Recall
+  note.revisit:
+    displayName: Review date
+  note.missing_local:
+    displayName: Local gaps
+  note.remote_notices:
+    displayName: Remote notices
+views:
+  - type: table
+    name: Practice order
+    order:
+      - file.name
+      - practice_session
+      - comparison_case
+      - platform
+      - completion
+      - review
+      - revisit
+      - missing_local
+      - remote_notices
+    sort:
+      - property: practice_session
+        direction: ASC
+  - type: table
+    name: Unfinished
+    filters:
+      and:
+        - note.completion == "incomplete"
+    order:
+      - file.name
+      - practice_session
+      - comparison_case
+      - platform
+      - completion
+      - review
+      - revisit
+      - missing_local
+      - remote_notices
+    sort:
+      - property: practice_session
+        direction: ASC
+  - type: table
+    name: Revisit
+    filters:
+      and:
+        - note.review == "Revisit"
+    order:
+      - file.name
+      - practice_session
+      - comparison_case
+      - platform
+      - completion
+      - review
+      - revisit
+      - missing_local
+      - remote_notices
+    sort:
+      - property: revisit
+        direction: ASC
+  - type: table
+    name: Missing figures
+    filters:
+      and:
+        - note.image_gaps > 0
+    order:
+      - file.name
+      - practice_session
+      - comparison_case
+      - platform
+      - completion
+      - review
+      - revisit
+      - missing_local
+      - remote_notices
+    sort:
+      - property: practice_session
+        direction: ASC

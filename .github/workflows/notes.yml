@@ -1,0 +1,15 @@
+name: Notes duplicate check
+on:
+  push:
+    paths: ['**/*.md', 'scripts/check_notes.py', '.github/workflows/notes.yml']
+  pull_request:
+    paths: ['**/*.md', 'scripts/check_notes.py', '.github/workflows/notes.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check duplicate notes and catalog entries
+        run: python3 scripts/check_notes.py
