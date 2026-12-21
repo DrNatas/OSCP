@@ -78,16 +78,16 @@ tags: [oscp, methodology, map, index, moc]
 - [Linux escalation phase overview](OSCP/04-Linux-Escalation/README.md)
 - [Linux privilege escalation (canonical technique)](OSCP/04-Linux-Escalation/Linux-Privilege-Escalation.md)
 - [Linux privesc checklist (quick commands)](OSCP/04-Linux-Escalation/Linux-Privesc-Checklist.md)
-- **Reference — by escalation vector** ([full page](OSCP/Reference/Linux.md))
-  - [Enumeration (id, sudo -l, SUID sweep, LinPEAS)](OSCP/Reference/Linux.md#linux-enumeration)
-  - [Sudo abuse / LD_PRELOAD](OSCP/Reference/Linux.md#sudo-bypass)
-  - [SUID binaries (GTFOBins)](OSCP/Reference/Linux.md#suid-abuse)
-  - [Capabilities](OSCP/Reference/Linux.md#capabilities)
-  - [Docker / container escape](OSCP/Reference/Linux.md#docker--container-escape)
-  - [Wildcard / tar abuse](OSCP/Reference/Linux.md#wildcard-abuse)
-  - [Writable /etc/passwd](OSCP/Reference/Linux.md#writable-etcpasswd)
-  - [Shared library hijack (LD_LIBRARY_PATH)](OSCP/Reference/Linux.md#shared-library-misconfiguration)
-  - [rbash / restricted shell breakout](OSCP/Reference/Linux.md#rbash-breakouts)
+- **Reference — by escalation vector** ([full page](OSCP/04-Linux-Escalation/Linux.md))
+  - [Enumeration (id, sudo -l, SUID sweep, LinPEAS)](OSCP/04-Linux-Escalation/Linux.md#linux-enumeration)
+  - [Sudo abuse / LD_PRELOAD](OSCP/04-Linux-Escalation/Linux.md#sudo-bypass)
+  - [SUID binaries (GTFOBins)](OSCP/04-Linux-Escalation/Linux.md#suid-abuse)
+  - [Capabilities](OSCP/04-Linux-Escalation/Linux.md#capabilities)
+  - [Docker / container escape](OSCP/04-Linux-Escalation/Linux.md#docker--container-escape)
+  - [Wildcard / tar abuse](OSCP/04-Linux-Escalation/Linux.md#wildcard-abuse)
+  - [Writable /etc/passwd](OSCP/04-Linux-Escalation/Linux.md#writable-etcpasswd)
+  - [Shared library hijack (LD_LIBRARY_PATH)](OSCP/04-Linux-Escalation/Linux.md#shared-library-misconfiguration)
+  - [rbash / restricted shell breakout](OSCP/04-Linux-Escalation/Linux.md#rbash-breakouts)
 
 ---
 
@@ -160,7 +160,7 @@ tags: [oscp, methodology, map, index, moc]
 - [Pivoting phase overview](OSCP/07-Pivoting/README.md)
 - [Pivoting & lateral movement (technique)](OSCP/07-Pivoting/Pivoting-and-Lateral-Movement.md)
 - [Pivoting reference (Ligolo-ng, Chisel, sshuttle, proxychains)](OSCP/Reference/Pivoting.md)
-- [Persistence (registry, startup, scheduled tasks, services, WMI)](OSCP/Reference/Persistence.md) — real engagements / red team, not exam hosts
+- [Persistence (registry, startup, scheduled tasks, services, WMI)](OSCP/03-Initial-Access/Persistence.md) — real engagements / red team, not exam hosts
 - [Sliver C2 (sessions, transfers, pivots)](OSCP/Reference/Sliver.md)
 
 ---
@@ -201,10 +201,10 @@ Every syntax page in one list — use the sections above to reach them in contex
 - [CVE reference](OSCP/Reference/CVE-Reference.md)
 - [Databases](OSCP/Reference/Databases.md)
 - [Exam cheat sheet](OSCP/Reference/Exam-Cheatsheet.md)
-- [Linux](OSCP/Reference/Linux.md)
+- [Linux](OSCP/04-Linux-Escalation/Linux.md)
 - [Metasploit (reference)](OSCP/Reference/Metasploit.md) · [Metasploit (walkthrough)](OSCP/Metasploit.md)
 - [Network enumeration](OSCP/Reference/Network-Enumeration.md)
-- [Persistence](OSCP/Reference/Persistence.md)
+- [Persistence](OSCP/03-Initial-Access/Persistence.md)
 - [Pivoting](OSCP/Reference/Pivoting.md)
 - [Shells](OSCP/Reference/Shells.md)
 - [Sliver](OSCP/Reference/Sliver.md)

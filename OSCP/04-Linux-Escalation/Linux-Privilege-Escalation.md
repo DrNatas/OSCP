@@ -32,7 +32,7 @@ tags:
 | Docker/container API or socket | Socket/API is reachable, unauthenticated or authorized, and the host boundary is exposed         |
 | Kernel/package issue           | Exact kernel/package build and exploit prerequisites                                             |
 
-Use [[OSCP/Reference/Linux|Linux reference]] for commands and GTFOBins links. Automated enumeration is a lead generator; verify manually.
+Use [[Linux|Linux reference]] for commands and GTFOBins links. Automated enumeration is a lead generator; verify manually.
 
 ## Tools
 
@@ -42,22 +42,22 @@ Each tag links to the commands for that tool or to the technique section that dr
 
 | Tool                    | Use                                                                      | Tag                                                                                                                           |
 |-------------------------|--------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
-| LinPEAS                 | Broad automated privesc enumeration; triages most of the findings below  | [[OSCP/Reference/Linux#Linux Enumeration|#linux-enumeration]] · [PEASS-ng](https://github.com/peass-ng/PEASS-ng)              |
-| linux-exploit-suggester | Match kernel/package build to public local exploits                      | [[OSCP/Reference/Linux#Linux Enumeration|#linux-enumeration]] · [repo](https://github.com/The-Z-Labs/linux-exploit-suggester) |
-| LinEnum                 | Alternative enumeration script                                           | [[OSCP/Reference/Linux#Linux Enumeration|#linux-enumeration]] · [repo](https://github.com/rebootuser/LinEnum)                 |
-| pspy                    | Watch cron/timers and processes without root to spot privileged triggers | [[OSCP/Reference/Linux#Services running as root|#services-running-as-root]] · [repo](https://github.com/DominicBreuker/pspy)  |
-| searchsploit            | Find public exploits for a matched version                               | [[OSCP/Reference/Linux#Linux Enumeration|#linux-enumeration]]                                                                 |
+| LinPEAS                 | Broad automated privesc enumeration; triages most of the findings below  | [[Linux#Linux Enumeration|#linux-enumeration]] · [PEASS-ng](https://github.com/peass-ng/PEASS-ng)              |
+| linux-exploit-suggester | Match kernel/package build to public local exploits                      | [[Linux#Linux Enumeration|#linux-enumeration]] · [repo](https://github.com/The-Z-Labs/linux-exploit-suggester) |
+| LinEnum                 | Alternative enumeration script                                           | [[Linux#Linux Enumeration|#linux-enumeration]] · [repo](https://github.com/rebootuser/LinEnum)                 |
+| pspy                    | Watch cron/timers and processes without root to spot privileged triggers | [[Linux#Services running as root|#services-running-as-root]] · [repo](https://github.com/DominicBreuker/pspy)  |
+| searchsploit            | Find public exploits for a matched version                               | [[Linux#Linux Enumeration|#linux-enumeration]]                                                                 |
 | Full checklist          | Longer manual command walkthrough                                        | [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist|Linux privesc checklist]]                                                                         |
 
 ### Technique-specific
 
 | Tool                      | Use                                                      | Tag                                                                                                                                               |
 |---------------------------|----------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| GTFOBins                  | Abuse sudo entries, SUID/SGID binaries, and capabilities | [[OSCP/Reference/Linux#SUID Abuse|SUID]] · [[OSCP/Reference/Linux#Capabilities|capabilities]] · [gtfobins.github.io](https://gtfobins.github.io/) |
-| getcap / capsh            | Enumerate and read Linux capabilities                    | [[OSCP/Reference/Linux#Capabilities|#capabilities]]                                                                                               |
-| find (SUID/SGID)          | Locate SUID/SGID binaries to abuse                       | [[OSCP/Reference/Linux#SUID Abuse|#suid-abuse]]                                                                                                   |
-| LD_PRELOAD / sudo         | Abuse preserved-env sudo entries                         | [[OSCP/Reference/Linux#Sudo Bypass|#sudo-bypass]]                                                                                                 |
-| Docker / container escape | Break the container boundary via socket/API              | [[OSCP/Reference/Linux#Docker / Container Escape|#docker--container-escape]]                                                                       |
+| GTFOBins                  | Abuse sudo entries, SUID/SGID binaries, and capabilities | [[Linux#SUID Abuse|SUID]] · [[Linux#Capabilities|capabilities]] · [gtfobins.github.io](https://gtfobins.github.io/) |
+| getcap / capsh            | Enumerate and read Linux capabilities                    | [[Linux#Capabilities|#capabilities]]                                                                                               |
+| find (SUID/SGID)          | Locate SUID/SGID binaries to abuse                       | [[Linux#SUID Abuse|#suid-abuse]]                                                                                                   |
+| LD_PRELOAD / sudo         | Abuse preserved-env sudo entries                         | [[Linux#Sudo Bypass|#sudo-bypass]]                                                                                                 |
+| Docker / container escape | Break the container boundary via socket/API              | [[Linux#Docker / Container Escape|#docker--container-escape]]                                                                       |
 
 ## Linux privilege boundaries
 

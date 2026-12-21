@@ -1,8 +1,6 @@
 ---
 title: Privilege escalation, persistence, and password attacks
-description: 1. Privilege escalation overview 2. Linux privilege escalation 3. Windows
-  privilege escalation 4. BloodHound (attack-path mapping) 5. Persistence 6. Password
-  attacks — concepts 7. Password representations / hash….
+description: 1. Privilege escalation overview 2. Linux privilege escalation 3. Windows privilege escalation 4. BloodHound (attack-path mapping) 5. Persistence 6. Password attacks — concepts 7. Password representations / hash….
 tags:
   - oscp
   - academy
@@ -13,13 +11,13 @@ tags:
   - reference
 type: academy-note
 references:
-  - '[[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation]]'
-  - '[[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation]]'
-  - '[[OSCP/06-Active-Directory/01-AD-Enumeration]]'
-  - '[[OSCP/06-Active-Directory/04-Name-Resolution-Poisoning]]'
-  - '[[OSCP/03-Initial-Access/Credential-Attacks]]'
-  - '[[OSCP/Reference/Persistence]]'
-  - '[[OSCP/Reference/Credentials]]'
+  - "[[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation]]"
+  - "[[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation]]"
+  - "[[OSCP/06-Active-Directory/01-AD-Enumeration]]"
+  - "[[OSCP/06-Active-Directory/04-Name-Resolution-Poisoning]]"
+  - "[[OSCP/03-Initial-Access/Credential-Attacks]]"
+  - "[[Persistence]]"
+  - "[[OSCP/Reference/Credentials]]"
 ---
 
 # Privilege escalation, persistence, and password attacks
@@ -27,10 +25,10 @@ references:
 > Study notes (my own words) + CLI breakdowns. Flow: turn a low-priv foothold into admin/SYSTEM, keep access, then harvest and crack credentials. All in-scope/authorized per RoE.
 
 > [!note] Related vault notes
-> - Linux privesc technique: [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation]] · checklist: [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist]] · commands: [[OSCP/Reference/Linux]]
+> - Linux privesc technique: [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation]] · checklist: [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist]] · commands: [[Linux]]
 > - Windows privesc technique: [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation]] · commands: [[OSCP/Reference/Windows]]
 > - BloodHound / AD: [[OSCP/06-Active-Directory/01-AD-Enumeration]] · [[OSCP/Reference/AD-Tools]]
-> - Persistence: [[OSCP/Reference/Persistence]]
+> - Persistence: [[Persistence]]
 > - Password / credential attacks: [[OSCP/03-Initial-Access/Credential-Attacks]] · [[OSCP/Reference/Credentials]]
 > - Responder / name poisoning: [[OSCP/06-Active-Directory/04-Name-Resolution-Poisoning]]
 

@@ -12,7 +12,7 @@ tags:
 
 # 4. Linux privilege escalation
 
-[[OSCP/README|Main guide]] · [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation#Tools|Tools]] · [[#First pass|First-pass CLI]] · [[#Tool manuals|Tool manuals]] · [[OSCP/Reference/Linux#Linux Enumeration|Linux command reference]] · [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist|Checklist]]
+[[OSCP/README|Main guide]] · [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation#Tools|Tools]] · [[#First pass|First-pass CLI]] · [[#Tool manuals|Tool manuals]] · [[Linux#Linux Enumeration|Linux command reference]] · [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist|Checklist]]
 
 Technique companion: [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation|Linux privilege escalation techniques]]. Worked examples: [[Writeups/HTB-Machines/Facts-Writeup|Facts]] and [[Writeups/HTB-Machines/MonitorsFour-Writeup|MonitorsFour]].
 
@@ -72,12 +72,12 @@ Read configuration and application files your account can access. Record owners,
 
 | Finding                    | What must be true                                                                             | Next action                                                                                                 |
 |----------------------------|-----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
-| Sudo entry                 | Exact permitted executable, arguments, environment, and authentication requirements are known | Inspect its supported behavior and matching [[OSCP/Reference/Linux#Sudo Bypass|sudo notes]]                 |
-| SUID/SGID or capabilities  | Binary behavior can cross the current privilege boundary                                      | Check ownership/version and [[OSCP/Reference/Linux|SUID/capability notes]]                                  |
+| Sudo entry                 | Exact permitted executable, arguments, environment, and authentication requirements are known | Inspect its supported behavior and matching [[Linux#Sudo Bypass|sudo notes]]                 |
+| SUID/SGID or capabilities  | Binary behavior can cross the current privilege boundary                                      | Check ownership/version and [[Linux|SUID/capability notes]]                                  |
 | Cron, timer, or service    | A privileged process actually consumes something you can modify                               | Record schedule, execution user, writable component, and trigger                                            |
 | Local-only listener        | Service is reachable through the foothold and has a useful access path                        | Inspect locally or [[OSCP/07-Pivoting/README|forward the port]]                                             |
 | Credentials or keys        | They belong to a relevant account/service                                                     | Validate narrowly and re-enumerate as that identity                                                         |
-| Container or Docker socket | Container/host boundary and actual permissions are understood                                 | Inspect mounts, groups, socket access, and [[OSCP/Reference/Linux#Docker / Container Escape|container notes]] |
+| Container or Docker socket | Container/host boundary and actual permissions are understood                                 | Inspect mounts, groups, socket access, and [[Linux#Docker / Container Escape|container notes]] |
 | Kernel/package issue       | Exact build and prerequisites match                                                           | Review [[OSCP/Reference/CVE-Reference|CVE notes]] after configuration paths                                 |
 
 Use the [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist|Linux checklist]] for the detailed review. Verify each automated result against the actual configuration and record anything you could not inspect.
