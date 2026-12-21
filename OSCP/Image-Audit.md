@@ -43,7 +43,6 @@ All 62 unique GitHub attachment URLs returned HTTP 404 to the download request. 
 | Note                                                                | Unavailable image placements |
 |---------------------------------------------------------------------|------------------------------|
 | [[OSCP/03-Initial-Access/Web/File-Upload-Attacks|FILE-UPLOAD-ATTACKS]] | 2                            |
-| [[OSCP/03-Initial-Access/Web-Applications|WEB-APPLICATIONS]]       | 1                            |
 | [[Writeups/HTB-Machines/Administrator|Administrator]]          | 14                           |
 | [[Writeups/HTB-Machines/Alert|Alert]]                          | 9                            |
 | [[Writeups/HTB-Machines/Chemistry|Chemistry]]                  | 3                            |

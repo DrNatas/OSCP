@@ -108,7 +108,9 @@ def check(root: str) -> tuple[int, int]:
             if resolved not in existing:
                 broken.append((f, target))
         for raw in WIKILINK.findall(text):
-            name = unquote(raw.strip()).replace("\\", "/")
+            # A table wikilink escapes the alias pipe as "\|", leaving a
+            # trailing backslash on the captured name; drop it.
+            name = unquote(raw.strip().rstrip("\\")).replace("\\", "/")
             if not name:
                 continue
             pool = rel_stems if "/" in name else base_stems

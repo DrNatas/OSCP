@@ -42,7 +42,7 @@ Start with the evidence from enumeration. By the end of this phase, you should b
 
 ## Choose a supported path
 
-For web fundamentals, review [[OSCP/03-Initial-Access/Web-Requests|HTTP requests]] and [[OSCP/03-Initial-Access/Web-Applications|web applications]]. Use the table to find the note that matches your observation.
+For web fundamentals, review [[OSCP/03-Initial-Access/Web-Fundamentals|HTTP and web applications]]. Use the table to find the note that matches your observation.
 
 | Evidence                                                   | Technique note                                                                 | Reference                                                                                            |
 |------------------------------------------------------------|--------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|

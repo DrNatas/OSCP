@@ -69,8 +69,7 @@ tags: [oscp, methodology, map, index, moc]
   - [Metasploit (full course walkthrough)](OSCP/Metasploit.md)
   - [Sliver C2 (callbacks, shells, transfers, forwarding)](OSCP/Reference/Sliver.md)
 - **Web foundations**
-  - [Web requests](OSCP/03-Initial-Access/Web-Requests.md)
-  - [Web applications](OSCP/03-Initial-Access/Web-Applications.md)
+  - [Web fundamentals (HTTP and web applications)](OSCP/03-Initial-Access/Web-Fundamentals.md)
   - [File upload attacks](OSCP/03-Initial-Access/Web/File-Upload-Attacks.md)
 
 ---
