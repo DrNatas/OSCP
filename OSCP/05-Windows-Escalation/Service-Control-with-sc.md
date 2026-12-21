@@ -176,7 +176,7 @@ wmic service where (displayname like "%foo%") get name    # substring match on d
 
 ## Related
 
-- [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#Weak service permissions → repoint the binary|Repoint a writable service binary]] — abuse `sc config <svc> binpath=` to run your payload as the service account.
-- [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#Unquoted service path|Unquoted service path]] — plant an exe in a writable path segment.
+- [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Weak service permissions → repoint the binary|Repoint a writable service binary]] — abuse `sc config <svc> binpath=` to run your payload as the service account.
+- [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Unquoted service path|Unquoted service path]] — plant an exe in a writable path segment.
 - [[OSCP/Reference/Windows#Weak service permissions (accesschk)|Windows reference — weak service permissions]] · [[OSCP/Reference/Windows#Unquoted service paths|unquoted paths]].
 - Phase guide: [[OSCP/05-Windows-Escalation/README|Windows privilege escalation]].

@@ -12,7 +12,7 @@ tags:
 
 [[OSCP/README|Main guide]] · [[OSCP/03-Initial-Access/README|Next: initial access]]
 
-Technique companion: [[OSCP/02-Enumeration/01-Recon-and-Service-Enumeration|Reconnaissance and service enumeration]]. For web-specific decisions, continue to [[OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control|web discovery and access control]].
+Technique companion: [[OSCP/02-Enumeration/Recon-and-Service-Enumeration|Reconnaissance and service enumeration]]. For web-specific decisions, continue to [[OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control|web discovery and access control]].
 
 ## Scanning and tool notes
 

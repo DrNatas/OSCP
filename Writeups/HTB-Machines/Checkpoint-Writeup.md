@@ -17,7 +17,7 @@ tags: [htb, writeup, windows, active-directory, kerberos, adcs, credential-acces
 
 - Start with [AD identity and ACL abuse](../../OSCP/06-Active-Directory/Techniques/Active-Directory/02-AD-Identity-and-ACL-Abuse.md).
 - For TGT delegation, certificates, or ticket evidence, review [Kerberos, certificates, and delegation](../../OSCP/06-Active-Directory/Techniques/Active-Directory/03-Kerberos-Certificates-and-Delegation.md).
-- For memory-derived credentials or a Windows post-exploitation branch, review [Windows privilege escalation](../../OSCP/05-Windows-Escalation/Techniques/Windows/05-Windows-Privilege-Escalation.md).
+- For memory-derived credentials or a Windows post-exploitation branch, review [Windows privilege escalation](../../OSCP/05-Windows-Escalation/Techniques/Windows/Windows-Privilege-Escalation.md).
 
 ## Attack chain
 

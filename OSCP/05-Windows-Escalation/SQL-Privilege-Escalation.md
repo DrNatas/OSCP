@@ -124,7 +124,7 @@ whoami /priv          REM look for SeImpersonatePrivilege
 PrintSpoofer64.exe -i -c cmd      REM or GodPotato -> NT AUTHORITY\SYSTEM
 ```
 
-→ full detail in [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#SeImpersonate / SeAssignPrimaryToken → SYSTEM (Potato suite)|SeImpersonate → SYSTEM]].
+→ full detail in [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#SeImpersonate / SeAssignPrimaryToken → SYSTEM (Potato suite)|SeImpersonate → SYSTEM]].
 
 ### Credential harvesting (MSSQL)
 
@@ -223,6 +223,6 @@ Web-based SQL editors frequently reach the OS by configuring a malicious DB conn
 
 ## See also
 
-- [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation|Windows privilege escalation]] — SeImpersonate/Potato after xp_cmdshell.
+- [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation|Windows privilege escalation]] — SeImpersonate/Potato after xp_cmdshell.
 - [[OSCP/06-Active-Directory/04-Name-Resolution-Poisoning|Name-resolution poisoning & relay]] — capture/relay the SQL service account (Path 5).
 - [[OSCP/06-Active-Directory/02-AD-Identity-and-ACL-Abuse|ACL abuse]] — if the SQL service account is a domain principal.

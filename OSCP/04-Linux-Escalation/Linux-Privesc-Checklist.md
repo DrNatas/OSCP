@@ -12,7 +12,7 @@ tags:
 
 # Linux privilege escalation: complete checklist
 
-> Canonical reasoning note: [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation|Linux privilege escalation techniques]]. This page keeps the longer command checklist; use the canonical note to choose and validate a path.
+> Canonical reasoning note: [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation|Linux privilege escalation techniques]]. This page keeps the longer command checklist; use the canonical note to choose and validate a path.
 
 Start with the [[OSCP/04-Linux-Escalation/README|phase guide]]. Record your starting identity and distinguish possible permission issues from confirmed changes in access.
 

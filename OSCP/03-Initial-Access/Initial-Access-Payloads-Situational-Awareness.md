@@ -40,7 +40,7 @@ Use these notes within the authorized scope and rules of engagement. Keep access
 - Metasploit / Meterpreter → [[OSCP/Reference/Metasploit|Metasploit reference]], [[OSCP/Reference/Shells|shells reference]]
 - Sliver / C2 → [[OSCP/Reference/Sliver|Sliver reference]]
 - Pivoting (routes, port forwards) → [[OSCP/07-Pivoting/README|Pivoting and lateral movement]]
-- Situational awareness / post-ex → [[OSCP/02-Enumeration/README|enumeration]], [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation|Linux privesc]], [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation|Windows privesc]]
+- Situational awareness / post-ex → [[OSCP/02-Enumeration/README|enumeration]], [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation|Linux privesc]], [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation|Windows privesc]]
 
 ---
 

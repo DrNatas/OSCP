@@ -40,7 +40,7 @@ tags: [oscp, methodology, map, index, moc]
 - [Enumeration phase overview](OSCP/02-Enumeration/README.md)
 - [Scanning and tool notes](OSCP/02-Enumeration/README.md#scanning-and-tool-notes)
 - **Recon & service enumeration**
-  - [Recon & service enumeration (technique)](OSCP/02-Enumeration/01-Recon-and-Service-Enumeration.md)
+  - [Recon & service enumeration (technique)](OSCP/02-Enumeration/Recon-and-Service-Enumeration.md)
   - [First-pass enumeration checklist](OSCP/02-Enumeration/Enum-Checklist.md)
   - [Network enumeration (reference: nmap, masscan, port states, SMB, SNMP, DNS)](OSCP/Reference/Network-Enumeration.md)
 - **External / passive recon (OSINT)**
@@ -70,14 +70,13 @@ tags: [oscp, methodology, map, index, moc]
   - [Sliver C2 (callbacks, shells, transfers, forwarding)](OSCP/Reference/Sliver.md)
 - **Web foundations**
   - [Web fundamentals (HTTP and web applications)](OSCP/03-Initial-Access/Web-Fundamentals.md)
-  - [File upload attacks](OSCP/03-Initial-Access/Web/File-Upload-Attacks.md)
 
 ---
 
 ## 4 · Privilege Escalation — Linux
 
 - [Linux escalation phase overview](OSCP/04-Linux-Escalation/README.md)
-- [Linux privilege escalation (canonical technique)](OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation.md)
+- [Linux privilege escalation (canonical technique)](OSCP/04-Linux-Escalation/Linux-Privilege-Escalation.md)
 - [Linux privesc checklist (quick commands)](OSCP/04-Linux-Escalation/Linux-Privesc-Checklist.md)
 - **Reference — by escalation vector** ([full page](OSCP/Reference/Linux.md))
   - [Enumeration (id, sudo -l, SUID sweep, LinPEAS)](OSCP/Reference/Linux.md#linux-enumeration)
@@ -95,7 +94,7 @@ tags: [oscp, methodology, map, index, moc]
 ## 5 · Privilege Escalation — Windows
 
 - [Windows escalation phase overview](OSCP/05-Windows-Escalation/README.md)
-- [Windows privilege escalation (canonical technique)](OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation.md)
+- [Windows privilege escalation (canonical technique)](OSCP/05-Windows-Escalation/Windows-Privilege-Escalation.md)
 - **Enumeration & credential hunting** ([full page](OSCP/Reference/Windows.md))
   - [Windows enumeration (whoami /all, services, tasks)](OSCP/Reference/Windows.md#windows-enumeration)
   - [Credential harvesting (cmdkey, registry, SAM/SYSTEM)](OSCP/Reference/Windows.md#windows-credential-harvesting)
@@ -159,7 +158,7 @@ tags: [oscp, methodology, map, index, moc]
 - [ngrok](OSCP/07-Pivoting/ngrok.md)
 
 - [Pivoting phase overview](OSCP/07-Pivoting/README.md)
-- [Pivoting & lateral movement (technique)](OSCP/07-Pivoting/08-Pivoting-and-Lateral-Movement.md)
+- [Pivoting & lateral movement (technique)](OSCP/07-Pivoting/Pivoting-and-Lateral-Movement.md)
 - [Pivoting reference (Ligolo-ng, Chisel, sshuttle, proxychains)](OSCP/Reference/Pivoting.md)
 - [Persistence (registry, startup, scheduled tasks, services, WMI)](OSCP/Reference/Persistence.md) — real engagements / red team, not exam hosts
 - [Sliver C2 (sessions, transfers, pivots)](OSCP/Reference/Sliver.md)

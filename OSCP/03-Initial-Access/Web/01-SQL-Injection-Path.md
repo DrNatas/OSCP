@@ -182,4 +182,4 @@ If basic payload blocked:
 
 Once you have command execution or credentials:
 - Get a shell with the [[OSCP/Reference/Shells|shell reference]].
-- Escalate with [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation|Linux privilege escalation]] or [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation|Windows privilege escalation]].
+- Escalate with [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation|Linux privilege escalation]] or [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation|Windows privilege escalation]].

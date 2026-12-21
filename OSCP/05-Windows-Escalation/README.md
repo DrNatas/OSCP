@@ -12,19 +12,19 @@ tags:
 
 # 5. Windows privilege escalation
 
-[[OSCP/README|Main guide]] · [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#Tools|Tools]] · [[#First pass|First-pass CLI]] · [[#Tool manuals|Tool manuals]] · [[OSCP/Reference/Windows#Windows Enumeration|Windows command reference]] · [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#Proof checklist|Checklist]]
+[[OSCP/README|Main guide]] · [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Tools|Tools]] · [[#First pass|First-pass CLI]] · [[#Tool manuals|Tool manuals]] · [[OSCP/Reference/Windows#Windows Enumeration|Windows command reference]] · [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Proof checklist|Checklist]]
 
-Technique companion: [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation|Windows privilege escalation techniques]]. Worked examples: [[Writeups/HTB-Machines/Logging-Writeup|Logging]] and [[Writeups/HTB-Machines/NanoCorp-Writeup|NanoCorp]].
+Technique companion: [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation|Windows privilege escalation techniques]]. Worked examples: [[Writeups/HTB-Machines/Logging-Writeup|Logging]] and [[Writeups/HTB-Machines/NanoCorp-Writeup|NanoCorp]].
 
 ## Topics
 
 1. [[#First pass|First pass]] — identify the starting account, host and session.
-2. [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#Windows identity and privileges|Windows identity and privileges]] — distinguish group membership, elevation and SYSTEM.
-3. [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#Services and installer policy|Services and installer policy]] — separate file access, service permissions and policy scope.
-4. [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#Scheduled tasks and persistence|Scheduled tasks and persistence]] — compare a task definition with its run history.
-5. [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#BloodHound and domain scope|BloodHound and domain scope]] — separate local rights from directory relationships.
-6. [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#Credential evidence|Credential evidence]] — distinguish stored records, session material and network responses.
-7. [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#Proof checklist|Proof and cleanup]] — record the outcome and verify restoration.
+2. [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Windows identity and privileges|Windows identity and privileges]] — distinguish group membership, elevation and SYSTEM.
+3. [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Services and installer policy|Services and installer policy]] — separate file access, service permissions and policy scope.
+4. [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Scheduled tasks and persistence|Scheduled tasks and persistence]] — compare a task definition with its run history.
+5. [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#BloodHound and domain scope|BloodHound and domain scope]] — separate local rights from directory relationships.
+6. [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Credential evidence|Credential evidence]] — distinguish stored records, session material and network responses.
+7. [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Proof checklist|Proof and cleanup]] — record the outcome and verify restoration.
 
 ## Tool manuals
 
@@ -36,7 +36,7 @@ Technique companion: [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalatio
 | Scheduled tasks       | [[#Task summary|Task summary]]                                              | [schtasks query](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/schtasks-query) · [Get-ScheduledTaskInfo](https://learn.microsoft.com/en-us/powershell/module/scheduledtasks/get-scheduledtaskinfo)                                                                                 |
 | Listeners and process owners | [[OSCP/05-Windows-Escalation/Mapping-Ports-to-Processes|Map Windows listeners by PID]] | [Get-NetTCPConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection) · [Get-NetUDPEndpoint](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netudpendpoint) |
 | Services                      | [[OSCP/05-Windows-Escalation/Service-Control-with-sc|Control services with sc]]          | [sc query](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-query) · [sc config](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-config)                                                                                                       |
-| Evidence integrity    | [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#Proof checklist|Evidence and cleanup]] | [Get-FileHash](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash)                                                                                                                                                                                                         |
+| Evidence integrity    | [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Proof checklist|Evidence and cleanup]] | [Get-FileHash](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash)                                                                                                                                                                                                         |
 
 ## First pass
 
@@ -91,6 +91,6 @@ A schedule shows when a task is expected to run. Use the last result and matchin
 | Installer policy                          | Both relevant user and machine policy settings before considering AlwaysInstallElevated       |
 | Credentials/configuration/history         | Correct identity and local/domain context; reuse against a specific service                   |
 
-Use the [[OSCP/06-Active-Directory/README|AD workflow]] for directory permissions. Continue to the [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#Proof checklist|proof checklist]] before closing the host record.
+Use the [[OSCP/06-Active-Directory/README|AD workflow]] for directory permissions. Continue to the [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Proof checklist|proof checklist]] before closing the host record.
 
 Record any service, task, ACL, account, or file changes with a cleanup action. Confirm the resulting identity and privilege level before marking success.

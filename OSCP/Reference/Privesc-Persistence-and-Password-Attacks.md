@@ -13,8 +13,8 @@ tags:
   - reference
 type: academy-note
 references:
-  - '[[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation]]'
-  - '[[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation]]'
+  - '[[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation]]'
+  - '[[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation]]'
   - '[[OSCP/06-Active-Directory/01-AD-Enumeration]]'
   - '[[OSCP/06-Active-Directory/04-Name-Resolution-Poisoning]]'
   - '[[OSCP/03-Initial-Access/Credential-Attacks]]'
@@ -27,8 +27,8 @@ references:
 > Study notes (my own words) + CLI breakdowns. Flow: turn a low-priv foothold into admin/SYSTEM, keep access, then harvest and crack credentials. All in-scope/authorized per RoE.
 
 > [!note] Related vault notes
-> - Linux privesc technique: [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation]] · checklist: [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist]] · commands: [[OSCP/Reference/Linux]]
-> - Windows privesc technique: [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation]] · commands: [[OSCP/Reference/Windows]]
+> - Linux privesc technique: [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation]] · checklist: [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist]] · commands: [[OSCP/Reference/Linux]]
+> - Windows privesc technique: [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation]] · commands: [[OSCP/Reference/Windows]]
 > - BloodHound / AD: [[OSCP/06-Active-Directory/01-AD-Enumeration]] · [[OSCP/Reference/AD-Tools]]
 > - Persistence: [[OSCP/Reference/Persistence]]
 > - Password / credential attacks: [[OSCP/03-Initial-Access/Credential-Attacks]] · [[OSCP/Reference/Credentials]]

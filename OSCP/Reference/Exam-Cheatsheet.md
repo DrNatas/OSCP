@@ -28,7 +28,7 @@ nmap -p <PORTS> -sCV -oA nmap/svc $IP                                  # service
 sudo nmap -sU --top-ports 50 -oA nmap/udp $IP                          # quick UDP
 ```
 
-→ [[OSCP/Reference/Network-Enumeration|Network enumeration]] · [[OSCP/02-Enumeration/01-Recon-and-Service-Enumeration|Recon technique]] · [[OSCP/02-Enumeration/Enum-Checklist|Enum checklist]]
+→ [[OSCP/Reference/Network-Enumeration|Network enumeration]] · [[OSCP/02-Enumeration/Recon-and-Service-Enumeration|Recon technique]] · [[OSCP/02-Enumeration/Enum-Checklist|Enum checklist]]
 
 ## 2 · Enumerate by service
 
@@ -73,7 +73,7 @@ id; sudo -l; find / -perm -4000 -type f 2>/dev/null; ./linpeas.sh
 whoami /priv; whoami /all; .\winPEASany.exe
 ```
 
-→ [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation|Linux privesc]] · [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist|Linux checklist]] · [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation|Windows privesc]] · [[OSCP/Reference/Windows|Windows ref]]
+→ [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation|Linux privesc]] · [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist|Linux checklist]] · [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation|Windows privesc]] · [[OSCP/Reference/Windows|Windows ref]]
 
 Local SYSTEM exploits: `OSCP/exploits/` (PrintSpoofer, GodPotato, SharpEfsPotato, EternalBlue).
 
@@ -94,7 +94,7 @@ impacket-secretsdump $DOMAIN/$USER:'<PASS>'@$IP                       # dump / D
 # ligolo-ng (attacker): ./proxy -selfcert ; (target): ./agent -connect $LHOST:11601
 ```
 
-→ [[OSCP/Reference/Pivoting|Pivoting]] · [[OSCP/07-Pivoting/08-Pivoting-and-Lateral-Movement|Pivoting technique]] · [[OSCP/Reference/Sliver|Sliver C2]]
+→ [[OSCP/Reference/Pivoting|Pivoting]] · [[OSCP/07-Pivoting/Pivoting-and-Lateral-Movement|Pivoting technique]] · [[OSCP/Reference/Sliver|Sliver C2]]
 
 ## 8 · Report
 

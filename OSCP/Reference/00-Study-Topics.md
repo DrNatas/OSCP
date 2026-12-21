@@ -15,7 +15,7 @@ tags:
 ## 03 · Web foundations
 
 - [[OSCP/03-Initial-Access/Web-Fundamentals|Web Fundamentals]] — HTTP/HTTPS requests and responses, curl usage, and web application architecture
-- [[OSCP/03-Initial-Access/Web/File-Upload-Attacks|File Upload Attacks]] — Techniques for exploiting file upload vulnerabilities in web applications
+- [[OSCP/03-Initial-Access/Web/03-File-Upload-and-Execution|File Upload and Execution]] — Techniques for exploiting file upload vulnerabilities in web applications
 
 ## 06 · Active Directory
 

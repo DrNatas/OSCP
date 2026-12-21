@@ -187,7 +187,7 @@ Impacket is a Python toolkit that implements several Windows protocols. A protoc
 | WMI or DCOM           | Management activity, timestamps and process records  | A management connection alone does not prove execution.       |
 | WinRM                 | WinRM events and the destination logon identity      | An open management port does not establish a session.         |
 
-When documenting authentication, distinguish a password, an NT hash and a Kerberos ticket. A successful logon alone does not tell you which secret the client possessed. If the method is unknown, say so. See [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#Credential evidence|Windows credential evidence]].
+When documenting authentication, distinguish a password, an NT hash and a Kerberos ticket. A successful logon alone does not tell you which secret the client possessed. If the method is unknown, say so. See [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Credential evidence|Windows credential evidence]].
 
 ## Endpoint controls and evidence
 

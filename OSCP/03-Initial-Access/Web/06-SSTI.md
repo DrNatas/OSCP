@@ -105,4 +105,4 @@ Once a command runs, inject a one-liner from the [[OSCP/Reference/Shells|shells 
 
 Fingerprint before you exploit: state the field, the detection result (`49`/`7777777`/error), and the identified engine. If the benign command does not run, recheck the engine rather than guessing payloads. See the [[OSCP/Reference/Web#Server-Side Template Injection (SSTI)|SSTI reference]] for the fuzz string and magic payloads.
 
-Next: stabilize via the [[OSCP/Reference/Shells|shells reference]], then [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation|Linux]] escalation.
+Next: stabilize via the [[OSCP/Reference/Shells|shells reference]], then [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation|Linux]] escalation.

@@ -328,7 +328,7 @@ curl -s http://<RHOST>/wp-json/wp/v2/users | jq '.[] | .name, .slug'
 - [[OSCP/Reference/Databases#SQL Injection|SQL Injection]]
 - [[OSCP/Reference/Web#Local File Inclusion (LFI)|LFI/RFI]]
 - [[OSCP/Reference/Web#Cross-Site Scripting (XSS)|XSS]]
-- [[OSCP/03-Initial-Access/Web/File-Upload-Attacks|File Upload Bypasses]]
+- [[OSCP/03-Initial-Access/Web/03-File-Upload-and-Execution|File upload bypasses]]
 
 ---
 

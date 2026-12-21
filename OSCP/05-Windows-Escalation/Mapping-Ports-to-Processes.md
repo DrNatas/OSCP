@@ -161,7 +161,7 @@ netstat -ano | findstr /R /C:" 1876 *$"                  # replace 1876; matches
 ## Related
 
 - [[OSCP/05-Windows-Escalation/Service-Control-with-sc|Controlling services with sc]] — query, start, stop, and reconfigure the service once you know its name (and the `sc` = `Set-Content` PowerShell trap).
-- [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation#Services and installer policy|Services and installer policy]] — turning a writable/misconfigured service into SYSTEM.
+- [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Services and installer policy|Services and installer policy]] — turning a writable/misconfigured service into SYSTEM.
 - [[OSCP/05-Windows-Escalation/README#Network state|First-pass network state]] — the `netstat -ano` enumeration this note builds on.
 - [[OSCP/07-Pivoting/README|Pivoting and port forwarding]] — validate whether a loopback-only service can be reached through an authorized tunnel.
 - Phase guide: [[OSCP/05-Windows-Escalation/README|Windows privilege escalation]].

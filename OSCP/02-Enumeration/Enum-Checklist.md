@@ -10,7 +10,7 @@ tags:
 
 # Enumeration checklist: what to scan first
 
-> Canonical reasoning note: [[OSCP/02-Enumeration/01-Recon-and-Service-Enumeration|Reconnaissance and service enumeration]]. This page is a command checklist; use the canonical note to decide what each result means and which HTB example to review.
+> Canonical reasoning note: [[OSCP/02-Enumeration/Recon-and-Service-Enumeration|Reconnaissance and service enumeration]]. This page is a command checklist; use the canonical note to decide what each result means and which HTB example to review.
 
 Run through this methodically. Thorough enumeration wins exams.
 

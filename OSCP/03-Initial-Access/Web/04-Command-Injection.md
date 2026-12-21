@@ -102,4 +102,4 @@ Pick a one-liner from the [[OSCP/Reference/Shells|shells reference]] and inject 
 
 Do not spray reverse-shell payloads before you can state: the endpoint, the parameter, the operator that executed a marker, and the OS/shell. If the callback fails, separate **request reached the app**, **command executed**, and **callback reached the listener** before changing the payload.
 
-Next: stabilize with the [[OSCP/Reference/Shells|shells reference]] and move to [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation|Linux]] or [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation|Windows]] escalation.
+Next: stabilize with the [[OSCP/Reference/Shells|shells reference]] and move to [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation|Linux]] or [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation|Windows]] escalation.

@@ -64,7 +64,7 @@ Build foundational knowledge of reconnaissance and exploitation techniques
    - Shell upload methodology
    - Extension bypass tricks
 
-3. **Study:** [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation|Linux PrivEsc]]
+3. **Study:** [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation|Linux PrivEsc]]
    - SUID binaries abuse
    - Sudo misconfiguration
    - Kernel exploits
@@ -122,7 +122,7 @@ Develop exploitation skills through hands-on machine solving
 2. **New Techniques:**
    - Study [[OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control|SSTI entry points]]
    - Study [[OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control|RCE methods]]
-   - Study [[OSCP/07-Pivoting/08-Pivoting-and-Lateral-Movement|Post-Exploitation]]
+   - Study [[OSCP/07-Pivoting/Pivoting-and-Lateral-Movement|Post-Exploitation]]
 
 #### Stage 3: hard machines (weeks 15-20)
 
@@ -139,7 +139,7 @@ Develop exploitation skills through hands-on machine solving
 2. **Advanced Topics:**
    - [[OSCP/06-Active-Directory/01-AD-Enumeration|Active Directory Enumeration]]
    - [[OSCP/06-Active-Directory/02-AD-Identity-and-ACL-Abuse|AD Attacks]]
-   - [[OSCP/07-Pivoting/08-Pivoting-and-Lateral-Movement|Lateral Movement]]
+   - [[OSCP/07-Pivoting/Pivoting-and-Lateral-Movement|Lateral Movement]]
    - [[OSCP/Reference/Active-Directory|NTLM Relay]]
 
 ### Methodology: how to solve each machine
@@ -229,7 +229,7 @@ Prepare for exam conditions and master complex scenarios
    - Practice persistence mechanisms
 
 2. **Windows PrivEsc Deep Dive:**
-   - [[OSCP/05-Windows-Escalation/05-Windows-Privilege-Escalation|Windows PrivEsc]]
+   - [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation|Windows PrivEsc]]
    - [[OSCP/06-Active-Directory/02-AD-Identity-and-ACL-Abuse|AD Attacks]]
    - [[OSCP/Reference/Credentials|Credential Harvesting]]
 

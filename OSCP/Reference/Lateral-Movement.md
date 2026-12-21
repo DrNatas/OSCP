@@ -14,7 +14,7 @@ tags:
 # Lateral movement and remote execution
 
 > [!note] Scope of this page
-> Syntax for reusing valid admin credentials (or a hash) to run commands on other in-scope hosts. [[OSCP/Reference/Pivoting|Port forwarding and tunneling]] gets your tools to the host; this page runs code once you can reach it. Pair with the [[OSCP/07-Pivoting/08-Pivoting-and-Lateral-Movement|pivoting technique note]] for the identity reasoning. Only in authorized scope per the rules of engagement.
+> Syntax for reusing valid admin credentials (or a hash) to run commands on other in-scope hosts. [[OSCP/Reference/Pivoting|Port forwarding and tunneling]] gets your tools to the host; this page runs code once you can reach it. Pair with the [[OSCP/07-Pivoting/Pivoting-and-Lateral-Movement|pivoting technique note]] for the identity reasoning. Only in authorized scope per the rules of engagement.
 
 Native, Microsoft-signed tooling is quieter than dropping new binaries. From Linux, Impacket is the attacker's PsExec equivalent and supports pass-the-hash everywhere.
 
@@ -178,6 +178,6 @@ GetUserSPNs.py DOMAIN/user:pw -request          # Kerberoast -> hashcat -m 13100
 
 ## See also
 
-- [[OSCP/Reference/Pivoting|Port forwarding and tunneling]] · [[OSCP/07-Pivoting/08-Pivoting-and-Lateral-Movement|Pivoting and lateral movement]]
+- [[OSCP/Reference/Pivoting|Port forwarding and tunneling]] · [[OSCP/07-Pivoting/Pivoting-and-Lateral-Movement|Pivoting and lateral movement]]
 - [[OSCP/Reference/Active-Directory|Active Directory commands]] · [[OSCP/Reference/AD-Tools|AD tools]] · [[OSCP/Reference/Metasploit|Metasploit]]
 - [[OSCP/Reference/Credentials|Passwords and credential material]] · [[OSCP/Reference/00-Reference-Index|Reference index]]

@@ -12,7 +12,7 @@ tags: [htb, writeup, linux, web, access-control, mass-assignment, sudo]
 ## Fast lookup
 
 - Start with [web discovery and access control](../../OSCP/03-Initial-Access/Techniques/Web/02-Web-Discovery-and-Access-Control.md).
-- For the shell-to-root branch, review [Linux privilege escalation](../../OSCP/04-Linux-Escalation/Techniques/Linux/04-Linux-Privilege-Escalation.md).
+- For the shell-to-root branch, review [Linux privilege escalation](../../OSCP/04-Linux-Escalation/Techniques/Linux/Linux-Privilege-Escalation.md).
 - Command syntax: [web reference](../../OSCP/Reference/Web.md) and [Linux reference](../../OSCP/Reference/Linux.md).
 
 ## Attack chain summary

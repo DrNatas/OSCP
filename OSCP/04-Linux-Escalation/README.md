@@ -12,23 +12,23 @@ tags:
 
 # 4. Linux privilege escalation
 
-[[OSCP/README|Main guide]] · [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation#Tools|Tools]] · [[#First pass|First-pass CLI]] · [[#Tool manuals|Tool manuals]] · [[OSCP/Reference/Linux#Linux Enumeration|Linux command reference]] · [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist|Checklist]]
+[[OSCP/README|Main guide]] · [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation#Tools|Tools]] · [[#First pass|First-pass CLI]] · [[#Tool manuals|Tool manuals]] · [[OSCP/Reference/Linux#Linux Enumeration|Linux command reference]] · [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist|Checklist]]
 
-Technique companion: [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation|Linux privilege escalation techniques]]. Worked examples: [[Writeups/HTB-Machines/Facts-Writeup|Facts]] and [[Writeups/HTB-Machines/MonitorsFour-Writeup|MonitorsFour]].
+Technique companion: [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation|Linux privilege escalation techniques]]. Worked examples: [[Writeups/HTB-Machines/Facts-Writeup|Facts]] and [[Writeups/HTB-Machines/MonitorsFour-Writeup|MonitorsFour]].
 
 ## Topics
 
 1. [[#First pass|First pass]] — establish the starting account and host.
-2. [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation#Linux privilege boundaries|Linux privilege boundaries]] — distinguish account identity, file permissions and process privileges.
-3. [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation#Scheduled jobs and persistence|Scheduled jobs and persistence]] — identify the execution account and trigger.
-4. [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation#Local password records|Local password records]] — interpret the evidence without exposing secrets.
+2. [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation#Linux privilege boundaries|Linux privilege boundaries]] — distinguish account identity, file permissions and process privileges.
+3. [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation#Scheduled jobs and persistence|Scheduled jobs and persistence]] — identify the execution account and trigger.
+4. [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation#Local password records|Local password records]] — interpret the evidence without exposing secrets.
 5. [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist#Evidence and cleanup|Evidence and cleanup]] — document the outcome and verify restoration.
 
 ## Tool manuals
 
 | Task                    | CLI examples                                                                       | Manuals                                                                                                                                   |
 |-------------------------|------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
-| Identity and file modes | [[OSCP/04-Linux-Escalation/04-Linux-Privilege-Escalation#Linux privilege boundaries|UID and permissions]] | [id](https://man7.org/linux/man-pages/man1/id.1.html) · [stat](https://man7.org/linux/man-pages/man1/stat.1.html)                         |
+| Identity and file modes | [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation#Linux privilege boundaries|UID and permissions]] | [id](https://man7.org/linux/man-pages/man1/id.1.html) · [stat](https://man7.org/linux/man-pages/man1/stat.1.html)                         |
 | Host and kernel         | [[#Host and OS|Host details]]                                                       | [hostname](https://man7.org/linux/man-pages/man1/hostname.1.html) · [uname](https://man7.org/linux/man-pages/man1/uname.1.html)           |
 | Distribution            | [[#Host and OS|OS release]]                                                         | [cat](https://man7.org/linux/man-pages/man1/cat.1.html) · [os-release](https://man7.org/linux/man-pages/man5/os-release.5.html)           |
 | Account policy          | [[#Account policy|Local policy]]                                                    | [sudo](https://manpages.debian.org/bookworm/sudo/sudo.8.en.html)                                                                          |

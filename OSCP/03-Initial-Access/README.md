@@ -52,7 +52,7 @@ For web fundamentals, review [[OSCP/03-Initial-Access/Web-Fundamentals|HTTP and 
 | Input reaches a system command                             | [[OSCP/03-Initial-Access/Web/04-Command-Injection|Command injection]]                               | [[OSCP/Reference/Web|web]]                                                                           |
 | Input is rendered in a server-side template                | [[OSCP/03-Initial-Access/Web/06-SSTI|SSTI]]                                                         | [[OSCP/Reference/Web#Server-Side Template Injection (SSTI)|web]]                                       |
 | Parameter names a file or path                             | [[OSCP/03-Initial-Access/Web/05-LFI-RFI-to-RCE|LFI and RFI to RCE]]                                 | [[OSCP/Reference/Web#Local File Inclusion (LFI)|web]]                                                  |
-| An upload or file is processed server-side                 | [[OSCP/03-Initial-Access/Web/03-File-Upload-and-Execution|File upload and execution]]               | [[OSCP/Reference/Web#PHP Upload Filter Bypasses|uploads]], [[OSCP/03-Initial-Access/Web/File-Upload-Attacks|study notes]] |
+| An upload or file is processed server-side                 | [[OSCP/03-Initial-Access/Web/03-File-Upload-and-Execution|File upload and execution]]               | [[OSCP/Reference/Web#PHP Upload Filter Bypasses|uploads]] |
 | Broken access control (IDOR, mass assignment, auth bypass) | [[OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control|Web discovery and access control]] | [[OSCP/Reference/Web|web]]                                                                           |
 
 1. Record the endpoint, parameter, identity, and minimum reproducible request.
