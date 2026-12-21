@@ -175,7 +175,7 @@ hashcat -m 5600 logs/NTLMv2.txt /usr/share/wordlists/rockyou.txt
 
 - [[OSCP/Reference/Active-Directory#Impacket Reference|AD command bible — coercion & NTLM relay]]
 - [[OSCP/06-Active-Directory/02-AD-Identity-and-ACL-Abuse|ACL abuse]] — where relayed LDAP writes (RBCD / Shadow Creds) land.
-- [[OSCP/06-Active-Directory/03-Kerberos-Certificates-Delegation|Kerberos, certs & delegation]] — ADCS/ESC8 and S4U follow-ups.
+- [[OSCP/06-Active-Directory/03-Kerberos-Certificates-and-Delegation|Kerberos, certs & delegation]] — ADCS/ESC8 and S4U follow-ups.
 - [[OSCP/06-Active-Directory/01-AD-Enumeration|AD enumeration technique]]
 - [[OSCP/Reference/Credentials|Credentials reference (hashcat/John modes)]]
 - Defenses: [[LLMNR NBT-NS Remediation]] (disable NBT-NS/LLMNR/mDNS via GPO, enforce SMB signing, create a legitimate WPAD record, private VLANs)

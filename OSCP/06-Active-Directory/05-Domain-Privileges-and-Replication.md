@@ -91,7 +91,7 @@ nxc smb DC -u users.txt -p 'Season2025!' --continue-on-success    # spray (mind 
 
 ### Delegation (unconstrained / constrained / RBCD)
 
-Enumerate and abuse via [[OSCP/06-Active-Directory/03-Kerberos-Certificates-Delegation|Kerberos, certs & delegation]]:
+Enumerate and abuse via [[OSCP/06-Active-Directory/03-Kerberos-Certificates-and-Delegation|Kerberos, certs & delegation]]:
 
 ```bash
 findDelegation.py DOMAIN/attacker:PASS -dc-ip DC
