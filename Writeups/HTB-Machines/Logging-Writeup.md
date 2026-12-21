@@ -15,9 +15,9 @@ tags: [htb, writeup, windows, active-directory, shadow-credentials, adcs, dll-hi
 
 ## Fast lookup
 
-- Start with [AD identity and ACL abuse](../../OSCP/06-Active-Directory/Techniques/Active-Directory/02-AD-Identity-and-ACL-Abuse.md).
-- For shadow credentials, ADCS, and ticket paths, review [Kerberos, certificates, and delegation](../../OSCP/06-Active-Directory/Techniques/Active-Directory/03-Kerberos-Certificates-and-Delegation.md).
-- For DLL, service, or WSUS execution, review [Windows privilege escalation](../../OSCP/05-Windows-Escalation/Techniques/Windows/Windows-Privilege-Escalation.md).
+- Start with [AD identity and ACL abuse](../../OSCP/06-Active-Directory/02-AD-Identity-and-ACL-Abuse.md).
+- For shadow credentials, ADCS, and ticket paths, review [Kerberos, certificates, and delegation](../../OSCP/06-Active-Directory/03-Kerberos-Certificates-and-Delegation.md).
+- For DLL, service, or WSUS execution, review [Windows privilege escalation](../../OSCP/05-Windows-Escalation/Windows-Privilege-Escalation.md).
 
 ## Attack chain
 

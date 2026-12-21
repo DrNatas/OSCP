@@ -66,7 +66,7 @@ tags: [oscp, methodology, map, index, moc]
   - [Shells reference (reverse/bind, upgrades, one-liners)](OSCP/Reference/Shells.md)
   - [Access & file transfers](OSCP/03-Initial-Access/Access-and-Transfers.md)
   - [Metasploit (command reference)](OSCP/Reference/Metasploit.md)
-  - [Metasploit (full course walkthrough)](OSCP/Metasploit.md)
+  - [Metasploit (full course walkthrough)](OSCP/Reference/Metasploit-Course-Notes.md)
   - [Sliver C2 (callbacks, shells, transfers, forwarding)](OSCP/Reference/Sliver.md)
 - **Web foundations**
   - [Web fundamentals (HTTP and web applications)](OSCP/03-Initial-Access/Web-Fundamentals.md)

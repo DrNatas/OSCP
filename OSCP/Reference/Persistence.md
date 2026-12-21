@@ -71,6 +71,21 @@ Get-WmiObject -Namespace root\subscription -Class __FilterToConsumerBinding
 
 The second query covers only command-line consumers. A binding can reference a different consumer class.
 
+## Scheduled tasks — legacy `at.exe`
+
+Only on very old targets (Windows XP era). `at.exe` is removed or neutered on Vista+ — use `schtasks` there instead. MITRE T1053.002.
+
+```bat
+at HH:MM C:\path\payload.exe [args]    # schedule a one-off job
+at <TASK_ID> /delete                    # remove it
+```
+
+## Poisoning existing scripts
+
+Look for persistence already on the host that runs a script file (`.bat`, `.ps1`, logon scripts). If a normal user can modify one, repoint it at your payload — no new autorun to create or hide. MITRE T1037.
+
+> Check the blast radius first: a script on a file server can run for many users — a rules-of-engagement issue on a real test, and noisy in the lab.
+
 ## Blending in
 
 Choose service names, display names, and descriptions that match real software on the host rather than obvious strings. Mirror the naming of legitimate services already present, and avoid `C:\Windows\Temp` style paths for anything meant to last.

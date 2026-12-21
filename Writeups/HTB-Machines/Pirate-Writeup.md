@@ -13,9 +13,9 @@ tags: [htb, writeup, windows, active-directory, kerberos, delegation, pivoting]
 
 ## Fast lookup
 
-- Start with [Kerberos, certificates, and delegation](../../OSCP/06-Active-Directory/Techniques/Active-Directory/03-Kerberos-Certificates-and-Delegation.md).
-- For internal subnet access, review [pivoting and lateral movement](../../OSCP/07-Pivoting/Techniques/Cross-Platform/Pivoting-and-Lateral-Movement.md).
-- For account and machine-object permissions, review [AD identity and ACL abuse](../../OSCP/06-Active-Directory/Techniques/Active-Directory/02-AD-Identity-and-ACL-Abuse.md).
+- Start with [Kerberos, certificates, and delegation](../../OSCP/06-Active-Directory/03-Kerberos-Certificates-and-Delegation.md).
+- For internal subnet access, review [pivoting and lateral movement](../../OSCP/07-Pivoting/Pivoting-and-Lateral-Movement.md).
+- For account and machine-object permissions, review [AD identity and ACL abuse](../../OSCP/06-Active-Directory/02-AD-Identity-and-ACL-Abuse.md).
 
 ## Attack chain overview
 

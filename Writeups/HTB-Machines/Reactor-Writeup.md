@@ -13,7 +13,7 @@ tags: [htb, writeup, linux, web, nextjs, authentication-bypass, cve]
 
 ## Fast lookup
 
-- Start with [web discovery and access control](../../OSCP/03-Initial-Access/Techniques/Web/02-Web-Discovery-and-Access-Control.md).
+- Start with [web discovery and access control](../../OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control.md).
 - This is a partial note: confirm the framework, version, affected route, and response difference before using the CVE path.
 - Command syntax: [web reference](../../OSCP/Reference/Web.md).
 

@@ -11,8 +11,8 @@ tags: [htb, writeup, windows, web, idor, docker, container-escape]
 
 ## Fast lookup
 
-- Start with [web discovery and access control](../../OSCP/03-Initial-Access/Techniques/Web/02-Web-Discovery-and-Access-Control.md).
-- For the container and privileged-process branch, review [Linux privilege escalation](../../OSCP/04-Linux-Escalation/Techniques/Linux/Linux-Privilege-Escalation.md).
+- Start with [web discovery and access control](../../OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control.md).
+- For the container and privileged-process branch, review [Linux privilege escalation](../../OSCP/04-Linux-Escalation/Linux-Privilege-Escalation.md).
 - Tool syntax: [web reference](../../OSCP/Reference/Web.md) and [Linux reference](../../OSCP/Reference/Linux.md).
 
 ## Attack path

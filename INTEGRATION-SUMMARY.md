@@ -37,6 +37,6 @@ Restructured `OSCP/` for exam-day speed. Writeups, exploits, resources, and Copi
 
 - FODHelper UAC bypass (absent from active notes) → `Reference/Windows.md`. Other archive tools (coercer, dcomexec, juicypotato, impacket variants) were already covered under current names, so nothing else was duplicated.
 
-**Kept in place by request:** `OSCP/Metasploit.md` (course walkthrough) — deduped against `Reference/Metasploit.md`, not moved.
+**Moved to `Reference/Metasploit-Course-Notes.md`:** the course walkthrough, kept distinct from `Reference/Metasploit.md` (the concise command reference).
 
 All internal links, wikilinks, and the methodology canvas node paths were repointed to the new locations. Backups from before the change: `OSCP-pre-reorg-backup-2026-12-18.tar`.

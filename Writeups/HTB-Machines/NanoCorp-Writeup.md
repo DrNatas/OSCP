@@ -13,9 +13,9 @@ tags: [htb, writeup, windows, active-directory, responder, bloodhound, file-uplo
 
 ## Fast lookup
 
-- For the crafted file and callback chain, start with [file upload and execution](../../OSCP/03-Initial-Access/Techniques/Web/03-File-Upload-and-Execution.md).
-- For account edges and permission transitions, review [AD identity and ACL abuse](../../OSCP/06-Active-Directory/Techniques/Active-Directory/02-AD-Identity-and-ACL-Abuse.md).
-- For the Windows post-exploitation branch, review [Windows privilege escalation](../../OSCP/05-Windows-Escalation/Techniques/Windows/Windows-Privilege-Escalation.md).
+- For the crafted file and callback chain, start with [file upload and execution](../../OSCP/03-Initial-Access/Web/03-File-Upload-and-Execution.md).
+- For account edges and permission transitions, review [AD identity and ACL abuse](../../OSCP/06-Active-Directory/02-AD-Identity-and-ACL-Abuse.md).
+- For the Windows post-exploitation branch, review [Windows privilege escalation](../../OSCP/05-Windows-Escalation/Windows-Privilege-Escalation.md).
 
 ## Attack path
 

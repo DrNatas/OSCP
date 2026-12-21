@@ -13,8 +13,8 @@ tags: [htb, writeup, linux, web, csrf, command-injection, cve]
 
 ## Fast lookup
 
-- Start with [web discovery and access control](../../OSCP/03-Initial-Access/Techniques/Web/02-Web-Discovery-and-Access-Control.md).
-- If a request reaches a privileged parser or command path, review [file upload and execution](../../OSCP/03-Initial-Access/Techniques/Web/03-File-Upload-and-Execution.md).
+- Start with [web discovery and access control](../../OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control.md).
+- If a request reaches a privileged parser or command path, review [file upload and execution](../../OSCP/03-Initial-Access/Web/03-File-Upload-and-Execution.md).
 - Command syntax: [web reference](../../OSCP/Reference/Web.md).
 
 ## Enumeration
