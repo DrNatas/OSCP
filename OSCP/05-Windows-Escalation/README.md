@@ -12,9 +12,24 @@ tags:
 
 # 5. Windows privilege escalation
 
-[[OSCP/README|Main guide]] · [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Tools|Tools]] · [[#First pass|First-pass CLI]] · [[#Tool manuals|Tool manuals]] · [[OSCP/Reference/Windows#Windows Enumeration|Windows command reference]] · [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Proof checklist|Checklist]]
+[[OSCP/README|Main guide]] · [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Tools|Tools]] · [[#First pass|First-pass CLI]] · [[#Tool manuals|Tool manuals]] · [[OSCP/05-Windows-Escalation/Windows-Enumeration|Enumeration]] · [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation#Proof checklist|Checklist]]
 
 Technique companion: [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation|Windows privilege escalation techniques]]. Worked examples: [[Writeups/HTB-Machines/Logging-Writeup|Logging]] and [[Writeups/HTB-Machines/NanoCorp-Writeup|NanoCorp]].
+
+## Technique notes
+
+Self-contained notes for a full Windows escalation — commands and prerequisites live in each, so you do not need the Reference folder:
+
+- [[OSCP/05-Windows-Escalation/Windows-Enumeration|Windows enumeration]] — orient the shell, generate leads
+- [[OSCP/05-Windows-Escalation/Token-Privilege-Abuse|Token privilege abuse]] — SeImpersonate/Potato, SeBackup, SeTakeOwnership, SeDebug, WriteDACL
+- [[OSCP/05-Windows-Escalation/Service-Abuse|Service exploitation]] — weak permissions, unquoted paths, DLL hijacking
+- [[OSCP/05-Windows-Escalation/AlwaysInstallElevated|AlwaysInstallElevated]] — MSI as SYSTEM
+- [[OSCP/05-Windows-Escalation/UAC-Bypass|UAC bypass]] — medium- to high-integrity
+- [[OSCP/05-Windows-Escalation/Credential-Harvesting|Credential harvesting]] — stored creds, hives, LSASS
+- [[OSCP/05-Windows-Escalation/Remote-Access|Remote access and credential reuse]] — RDP/WinRM, runas, pass-the-hash
+- [[OSCP/05-Windows-Escalation/AV-EDR-Bypass|AV/EDR bypass]] — AMSI, MSBuild, signed LOLBINs
+- [[OSCP/05-Windows-Escalation/SQL-Privilege-Escalation|SQL privilege escalation]] — MSSQL to SYSTEM
+- [[OSCP/05-Windows-Escalation/Service-Control-with-sc|Service control with sc]] · [[OSCP/05-Windows-Escalation/Mapping-Ports-to-Processes|Ports to processes]]
 
 ## Topics
 

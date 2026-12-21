@@ -52,7 +52,7 @@ Start at boot with no user interaction and can run as `SYSTEM`:
 
 ```bat
 sc create UpdaterSvc binPath= "C:\path\payload.exe" start= auto    # note the space after each '='
-sc start UpdaterSvc
+sc start UpdaterSvc                                                # start now (auto-starts on boot after)
 ```
 
 ## WMI event consumers
@@ -64,9 +64,9 @@ Fire a payload on a custom event — user login, a failed logon for a specific u
 In Windows PowerShell, match each binding’s `Filter` and `Consumer` references to the named objects. Compare the trigger and command with the host baseline.
 
 ```powershell
-Get-WmiObject -Namespace root\subscription -Class __EventFilter
-Get-WmiObject -Namespace root\subscription -Class CommandLineEventConsumer
-Get-WmiObject -Namespace root\subscription -Class __FilterToConsumerBinding
+Get-WmiObject -Namespace root\subscription -Class __EventFilter              # the triggers (what fires a payload)
+Get-WmiObject -Namespace root\subscription -Class CommandLineEventConsumer   # the payloads (command-line consumers only)
+Get-WmiObject -Namespace root\subscription -Class __FilterToConsumerBinding  # which trigger runs which payload
 ```
 
 The second query covers only command-line consumers. A binding can reference a different consumer class.
