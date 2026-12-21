@@ -27,11 +27,11 @@ Pick by task; syntax lives in the [[OSCP/Reference/Active-Directory|AD command b
 
 | Need                              | Tool                                          | Syntax                                                                                          |
 |-----------------------------------|-----------------------------------------------|-------------------------------------------------------------------------------------------------|
-| Request a TGT (password/hash/AES) | `kinit`, `impacket-getTGT`                    | [[OSCP/Reference/Access-and-Transfers#Kerberos|Access & transfers → Kerberos]]                               |
+| Request a TGT (password/hash/AES) | `kinit`, `impacket-getTGT`                    | [[Access-and-Transfers#Kerberos|Access & transfers → Kerberos]]                               |
 | AS-REP roast / Kerberoast         | `impacket-GetNPUsers`, `impacket-GetUserSPNs` | [[OSCP/Reference/Active-Directory#AS-REP Roasting|AS-REP]] · [[OSCP/Reference/Active-Directory#Kerberoasting|Kerberoast]] |
 | Windows-side ticket ops, S4U, PTT | `Rubeus.exe`                                  | [[OSCP/Reference/Active-Directory#Rubeus|Rubeus]]                                                            |
 | Forge silver/golden tickets       | `impacket-ticketer`                           | [[OSCP/Reference/Active-Directory#Silver Tickets|Silver]] · [[OSCP/Reference/Active-Directory#Golden Tickets|Golden]]     |
-| Convert kirbi ↔ ccache            | `impacket-ticketConverter`                    | [[OSCP/Reference/Access-and-Transfers#Ticket Conversion|Ticket conversion]]                                  |
+| Convert kirbi ↔ ccache            | `impacket-ticketConverter`                    | [[Access-and-Transfers#Ticket Conversion|Ticket conversion]]                                  |
 
 ## ACL abuse, certs, delegation
 

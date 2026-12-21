@@ -16,7 +16,7 @@ Use the [[README#Practice exam workflow|practice methodology]] to choose the nex
 
 - [[OSCP/Reference/Tools-Catalog|Tool catalog]]
 - [[OSCP/Reference/Engagement-Methodology|Engagement planning and methodology]]
-- [[OSCP/Reference/Access-and-Transfers|Shell access and file transfers]]
+- [[Access-and-Transfers|Shell access and file transfers]]
 - [[OSCP/Reference/Network-Enumeration|Network and service enumeration]]
 - [[OSCP/Reference/Web|Web enumeration and exploitation]]
 - [[OSCP/Reference/Databases|Databases and SQL injection]]

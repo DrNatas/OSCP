@@ -71,4 +71,4 @@ Keep a second tool ready for each critical step so a single detection or quirk d
 
 > [!tip] Before running a command, check the prompt so you know which shell you're in (`$`/`#`, `PS C:\>`, `C:\>`, `msf6 >`, `meterpreter >`) — syntax differs and wrong-shell errors waste time.
 
-References: [[OSCP/Reference/Access-and-Transfers|tmux, transfers, and shells]], [[README#Exam rules|exam rules]], [[OSCP/Reference/AD-Tools|AD tools picker]]. For real-engagement scope, rules of engagement, and reporting discipline, see [[OSCP/Reference/Engagement-Methodology|engagement planning and methodology]].
+References: [[Access-and-Transfers|tmux, transfers, and shells]], [[README#Exam rules|exam rules]], [[OSCP/Reference/AD-Tools|AD tools picker]]. For real-engagement scope, rules of engagement, and reporting discipline, see [[OSCP/Reference/Engagement-Methodology|engagement planning and methodology]].

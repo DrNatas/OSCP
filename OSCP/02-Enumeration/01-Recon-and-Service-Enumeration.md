@@ -66,7 +66,7 @@ An open port is a hypothesis, not a finding. Map each discovered port to its ser
 
 | Port(s)            | Service                  | First enumeration move                                                                                                                              |
 |--------------------|--------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
-| 21                 | FTP                      | Try `anonymous`/`anonymous`; list and download; check writable dir → [[OSCP/Reference/Access-and-Transfers#FTP|Access & transfers]]                 |
+| 21                 | FTP                      | Try `anonymous`/`anonymous`; list and download; check writable dir → [[Access-and-Transfers#FTP|Access & transfers]]                 |
 | 22                 | SSH                      | Grab banner/version for CVEs; note for later credential reuse and tunneling                                                                         |
 | 23                 | Telnet                   | Banner; try default/known creds                                                                                                                     |
 | 25 / 110 / 143     | SMTP / POP3 / IMAP       | `VRFY`/`EXPN`/`RCPT` user enum; try captured creds (`hydra ... imap`)                                                                               |

@@ -29,7 +29,7 @@ Restructured `OSCP/` for exam-day speed. Writeups, exploits, resources, and Copi
 
 **Content filed from Copilot conversation logs** (logs themselves untouched):
 
-- `KRB5_CONFIG=/dev/stdin kinit … <<EOF` inline-config trick → `Reference/Access-and-Transfers.md` (Kerberos section).
+- `KRB5_CONFIG=/dev/stdin kinit … <<EOF` inline-config trick → `03-Initial-Access/Access-and-Transfers.md` (Kerberos section).
 - Evil-WinRM Kerberos FQDN / empty-ccache pitfalls → `Reference/Active-Directory.md` (Evil-WinRM section).
 - msfvenom encoder usage (`-l encoders`, `-i`, `-b`, shikata/x64) → `Reference/Shells.md`.
 

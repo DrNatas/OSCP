@@ -46,7 +46,7 @@ For web fundamentals, review [[OSCP/03-Initial-Access/Web-Fundamentals|HTTP and 
 
 | Evidence                                                   | Technique note                                                                 | Reference                                                                                            |
 |------------------------------------------------------------|--------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
-| Login form, exposed accounts, or a reused password         | [[OSCP/03-Initial-Access/Credential-Attacks|Credential attacks]]                                    | [[OSCP/Reference/Credentials|Credentials]], [[OSCP/Reference/Access-and-Transfers|access]]           |
+| Login form, exposed accounts, or a reused password         | [[OSCP/03-Initial-Access/Credential-Attacks|Credential attacks]]                                    | [[OSCP/Reference/Credentials|Credentials]], [[Access-and-Transfers|access]]           |
 | Named product with a known version                         | [[OSCP/03-Initial-Access/Service-Exploitation|Service and version exploitation]]                    | [[OSCP/Reference/CVE-Reference|CVE reference]]                                                       |
 | Input reaches a SQL query                                  | [[OSCP/03-Initial-Access/Web/01-SQL-Injection-Path|SQL injection path]]                             | [[OSCP/Reference/Databases#SQL Injection|databases]]                                                 |
 | Input reaches a system command                             | [[OSCP/03-Initial-Access/Web/04-Command-Injection|Command injection]]                               | [[OSCP/Reference/Web|web]]                                                                           |
@@ -69,7 +69,7 @@ If the shell fails, separate **request reached the application**, **code executi
 
 **Checkpoint:** a usable session with a documented access chain. Capture evidence now, then begin local enumeration.
 
-Related notes include [[OSCP/Reference/Shells|shells]], [[OSCP/Reference/Access-and-Transfers|transfer and terminal handling]], and [[OSCP/08-Evidence-and-Reporting/README|evidence]].
+Related notes include [[OSCP/Reference/Shells|shells]], [[Access-and-Transfers|transfer and terminal handling]], and [[OSCP/08-Evidence-and-Reporting/README|evidence]].
 
 ## Session record
 

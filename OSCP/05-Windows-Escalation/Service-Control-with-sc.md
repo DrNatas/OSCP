@@ -115,9 +115,7 @@ In PowerShell the `cmd`-style tools break in subtle ways, so prefer native cmdle
 **Search by binary path** — most reliable when you know where the product is installed (the service's display name may not contain the word you expect):
 
 ```powershell
-Get-CimInstance Win32_Service |
-  Where-Object { $_.PathName -like "*SmarterMail*" } |
-  Select-Object Name,DisplayName,State,StartName,PathName
+Get-CimInstance Win32_Service | Where-Object { $_.PathName -like "*SmarterMail*" } | Select-Object Name,DisplayName,State,StartName,PathName
 ```
 
 **Quick native search** by name or display name:
@@ -133,8 +131,7 @@ Use [[OSCP/05-Windows-Escalation/Mapping-Ports-to-Processes|the Windows listener
 ```powershell
 $ownerPid = 1876 # Replace with the PID from the listener inventory.
 Get-Process -Id $ownerPid | Select-Object Id,Name,Path
-Get-CimInstance Win32_Service | Where-Object ProcessId -eq $ownerPid |
-  Select-Object Name,DisplayName,State,StartName,PathName
+Get-CimInstance Win32_Service | Where-Object ProcessId -eq $ownerPid | Select-Object Name,DisplayName,State,StartName,PathName
 ```
 
 One PID may map to multiple service rows, or none for a standalone process. Compare `Name`, `PathName`, and `StartName` before choosing service-control actions.
@@ -170,12 +167,9 @@ wmic service where (displayname like "%foo%") get name    # substring match on d
 
 > [!note] PowerShell equivalents
 > ```powershell
-> sc.exe query state= all                                  # bare "sc" is Set-Content — use sc.exe
-> Get-CimInstance Win32_Service |
->   ? PathName -like "*foo*" |
->   Select Name,DisplayName,State,StartName,PathName        # find by binary path
-> Get-CimInstance Win32_Service | ? ProcessId -eq <pid> |
->   Select Name,DisplayName,StartName,PathName              # service behind a listening PID
+> sc.exe query state= all                                                                              # bare "sc" is Set-Content — use sc.exe
+> Get-CimInstance Win32_Service | ? PathName -like "*foo*" | Select Name,DisplayName,State,StartName,PathName   # find by binary path
+> Get-CimInstance Win32_Service | ? ProcessId -eq <pid> | Select Name,DisplayName,StartName,PathName            # service behind a listening PID
 > ```
 
 ---

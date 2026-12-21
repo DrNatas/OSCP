@@ -64,7 +64,7 @@ tags: [oscp, methodology, map, index, moc]
   - [Databases (MySQL, MSSQL, PostgreSQL, Redis)](OSCP/Reference/Databases.md)
 - **Payloads & shells**
   - [Shells reference (reverse/bind, upgrades, one-liners)](OSCP/Reference/Shells.md)
-  - [Access & file transfers](OSCP/Reference/Access-and-Transfers.md)
+  - [Access & file transfers](OSCP/03-Initial-Access/Access-and-Transfers.md)
   - [Metasploit (command reference)](OSCP/Reference/Metasploit.md)
   - [Metasploit (full course walkthrough)](OSCP/Metasploit.md)
   - [Sliver C2 (callbacks, shells, transfers, forwarding)](OSCP/Reference/Sliver.md)
@@ -194,7 +194,7 @@ tags: [oscp, methodology, map, index, moc]
 
 Every syntax page in one list — use the sections above to reach them in context, or jump straight here:
 
-- [Access & transfers](OSCP/Reference/Access-and-Transfers.md)
+- [Access & transfers](OSCP/03-Initial-Access/Access-and-Transfers.md)
 - [Active Directory](OSCP/Reference/Active-Directory.md) · [AD tools](OSCP/Reference/AD-Tools.md)
 - [Additional lab topics](OSCP/Reference/Additional-Lab-Topics.md)
 - [Credentials](OSCP/Reference/Credentials.md)

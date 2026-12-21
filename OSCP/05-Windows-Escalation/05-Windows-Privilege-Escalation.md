@@ -195,15 +195,15 @@ Each tag links to the commands for that tool or to the technique section that dr
 
 ### Enumeration
 
-| Tool                           | Use                                                                            | Reference |
-| ------------------------------ | ------------------------------------------------------------------------------ | --------- |
-| WinPEAS                        | Broad automated privesc enumeration; triages most of the patterns below        | [[OSCP/Reference/Windows#Automated privesc enumeration\|Windows]] · [PEASS-ng](https://github.com/peass-ng/PEASS-ng) |
-| PowerUp / SharpUp              | Modifiable services, writable autoruns, unattend creds, DLL-hijack candidates  | [[OSCP/Reference/Windows#Automated privesc enumeration\|Windows]] · [PowerSploit](https://github.com/PowerShellMafia/PowerSploit) |
-| Seatbelt                       | Host "safety" checks (tokens, creds, AV, patches) grouped by category          | [[OSCP/Reference/Active-Directory#Seatbelt\|Seatbelt]] · [repo](https://github.com/GhostPack/Seatbelt) |
-| Watson / BeRoot                | Map missing KB/.NET patches to local exploits; cross-platform misconfig finder | [[OSCP/Reference/Windows#Automated privesc enumeration\|Windows]] |
-| `whoami /all` + `whoami /priv` | Built-in: enumerate groups and token privileges first                          | [[OSCP/Reference/Windows#Windows enumeration\|Windows]] |
+| Tool                           | Use                                                                            | Reference                                                                                                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WinPEAS                        | Broad automated privesc enumeration; triages most of the patterns below        | [[OSCP/Reference/Windows#Automated privesc enumeration\|Windows]] · [PEASS-ng](https://github.com/peass-ng/PEASS-ng)                                    |
+| PowerUp / SharpUp              | Modifiable services, writable autoruns, unattend creds, DLL-hijack candidates  | [[OSCP/Reference/Windows#Automated privesc enumeration\|Windows]] · [PowerSploit](https://github.com/PowerShellMafia/PowerSploit)                       |
+| Seatbelt                       | Host "safety" checks (tokens, creds, AV, patches) grouped by category          | [[OSCP/Reference/Active-Directory#Seatbelt\|Seatbelt]] · [repo](https://github.com/GhostPack/Seatbelt)                                                  |
+| Watson / BeRoot                | Map missing KB/.NET patches to local exploits; cross-platform misconfig finder | [[OSCP/Reference/Windows#Automated privesc enumeration\|Windows]]                                                                                       |
+| `whoami /all` + `whoami /priv` | Built-in: enumerate groups and token privileges first                          | [[OSCP/Reference/Windows#Windows enumeration\|Windows]]                                                                                                 |
 | accesschk                      | Find services/files the current user can modify                                | [[OSCP/Reference/Windows#Weak service permissions (accesschk)\|Windows]] · [Sysinternals](https://learn.microsoft.com/sysinternals/downloads/accesschk) |
-| LOLBAS                         | Abuse trusted signed binaries (download/exec, bypass)                          | [[OSCP/Reference/Windows#Automated privesc enumeration\|Windows]] · [lolbas-project](https://lolbas-project.github.io/) |
+| LOLBAS                         | Abuse trusted signed binaries (download/exec, bypass)                          | [[OSCP/Reference/Windows#Automated privesc enumeration\|Windows]] · [lolbas-project](https://lolbas-project.github.io/)                                 |
 
 ### Technique-specific
 

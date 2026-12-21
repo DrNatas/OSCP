@@ -30,11 +30,9 @@ Use the PID from `netstat -ano` or another local process listing. Replace the ex
 ```powershell
 $ownerPid = 1876 # Replace with the PID observed on this host.
 
-Get-NetTCPConnection -OwningProcess $ownerPid -State Listen |
-  Select-Object LocalAddress,LocalPort | Sort-Object LocalPort
+Get-NetTCPConnection -OwningProcess $ownerPid -State Listen | Select-Object LocalAddress,LocalPort | Sort-Object LocalPort
 
-Get-NetUDPEndpoint -OwningProcess $ownerPid -ErrorAction SilentlyContinue |
-  Select-Object LocalAddress,LocalPort | Sort-Object LocalPort
+Get-NetUDPEndpoint -OwningProcess $ownerPid -ErrorAction SilentlyContinue | Select-Object LocalAddress,LocalPort | Sort-Object LocalPort
 ```
 
 `Get-NetTCPConnection` filters TCP connections by the owning PID and supports the `Listen` state. `Get-NetUDPEndpoint` filters UDP endpoints by PID. See Microsoft Learn for [Get-NetTCPConnection](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection) and [Get-NetUDPEndpoint](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netudpendpoint).
@@ -56,8 +54,7 @@ Tie the PID to the process image and any registered service name and run-as acco
 ```powershell
 $ownerPid = 1876 # Replace with the PID observed on this host.
 Get-Process -Id $ownerPid | Select-Object Id,Name,Path
-Get-CimInstance Win32_Service | Where-Object ProcessId -eq $ownerPid |
-  Select-Object Name,DisplayName,State,StartName,PathName
+Get-CimInstance Win32_Service | Where-Object ProcessId -eq $ownerPid | Select-Object Name,DisplayName,State,StartName,PathName
 ```
 
 One PID can host multiple Windows services, and a standalone application process may have no matching `Win32_Service` row. Corroborate the process path, service name, and run-as account rather than assuming a one-to-one mapping.
@@ -142,15 +139,12 @@ For the engagement record, capture the PID, executable path, service name and ru
 ```powershell
 # live truth for one PID
 $ownerPid = 1876 # Replace with the PID observed on this host.
-Get-NetTCPConnection -OwningProcess $ownerPid -State Listen |
-  Select-Object LocalAddress,LocalPort | Sort-Object LocalPort
-Get-NetUDPEndpoint -OwningProcess $ownerPid -ErrorAction SilentlyContinue |
-  Select-Object LocalAddress,LocalPort | Sort-Object LocalPort
+Get-NetTCPConnection -OwningProcess $ownerPid -State Listen | Select-Object LocalAddress,LocalPort | Sort-Object LocalPort
+Get-NetUDPEndpoint -OwningProcess $ownerPid -ErrorAction SilentlyContinue | Select-Object LocalAddress,LocalPort | Sort-Object LocalPort
 
 # PID -> binary -> service
 Get-Process -Id $ownerPid | Select-Object Id,Name,Path
-Get-CimInstance Win32_Service | Where-Object ProcessId -eq $ownerPid |
-  Select-Object Name,DisplayName,State,StartName,PathName
+Get-CimInstance Win32_Service | Where-Object ProcessId -eq $ownerPid | Select-Object Name,DisplayName,State,StartName,PathName
 
 # the web side (IIS)
 Import-Module WebAdministration
