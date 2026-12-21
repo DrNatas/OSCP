@@ -22,7 +22,7 @@ Use the [[README#Practice exam workflow|practice methodology]] to choose the nex
 - [[OSCP/Reference/Databases|Databases and SQL injection]]
 - [[OSCP/Reference/Credentials|Passwords and credential material]]
 - [[OSCP/Reference/Metasploit|Metasploit]]
-- [[Linux|Linux enumeration and privilege escalation]]
+- [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation|Linux enumeration and privilege escalation]]
 - [[OSCP/Reference/Windows|Windows enumeration and privilege escalation]]
 - [[OSCP/Reference/Active-Directory|Active Directory commands]]
 - [[OSCP/Reference/AD-Tools|AD tools — which tool, when]]

@@ -12,7 +12,7 @@ tags:
 
 # 4. Linux privilege escalation
 
-[[OSCP/README|Main guide]] · [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation#Tools|Tools]] · [[#First pass|First-pass CLI]] · [[#Tool manuals|Tool manuals]] · [[Linux#Linux Enumeration|Linux command reference]] · [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist|Checklist]]
+[[OSCP/README|Main guide]] · [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation#Tools|Tools]] · [[#First pass|First-pass CLI]] · [[#Tool manuals|Tool manuals]] · [[OSCP/04-Linux-Escalation/Linux-Enumeration|Linux command reference]] · [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist|Checklist]]
 
 Technique companion: [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation|Linux privilege escalation techniques]]. Worked examples: [[Writeups/HTB-Machines/Facts-Writeup|Facts]] and [[Writeups/HTB-Machines/MonitorsFour-Writeup|MonitorsFour]].
 
@@ -23,6 +23,20 @@ Technique companion: [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation|Linux
 3. [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation#Scheduled jobs and persistence|Scheduled jobs and persistence]] — identify the execution account and trigger.
 4. [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation#Local password records|Local password records]] — interpret the evidence without exposing secrets.
 5. [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist#Evidence and cleanup|Evidence and cleanup]] — document the outcome and verify restoration.
+
+## Technique notes
+
+Self-contained notes, one per escalation path — enumerate first, then work configuration abuse before the kernel, credential, and container paths. Full index and decision tables: [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation|Linux privilege escalation techniques]].
+
+- [[OSCP/04-Linux-Escalation/Linux-Enumeration|Linux enumeration]] — first-contact enumeration, LinPEAS/LinEnum, what to triage.
+- [[OSCP/04-Linux-Escalation/Sudo-Abuse|Sudo abuse]] — `sudo -l`, GTFOBins, LD_PRELOAD / LD_LIBRARY_PATH, `env_keep`.
+- [[OSCP/04-Linux-Escalation/SUID-SGID|SUID / SGID]] — find and abuse SUID/SGID binaries.
+- [[OSCP/04-Linux-Escalation/Capabilities|Capabilities]] — `getcap` / `capsh`, `cap_setuid` and friends.
+- [[OSCP/04-Linux-Escalation/Cron-and-Timers|Cron and timers]] — cron, systemd timers, pspy, wildcard/tar abuse.
+- [[OSCP/04-Linux-Escalation/Writable-Paths-and-PATH|Writable paths and PATH]] — writable `/etc/passwd`, PATH hijack, shared-library misconfig, rbash breakouts.
+- [[OSCP/04-Linux-Escalation/Kernel-and-Service-Exploits|Kernel and root-service exploits]] — kernel CVEs, root services (MySQL UDF), logrotten.
+- [[OSCP/04-Linux-Escalation/Credential-Hunting|Credential hunting]] — passwords and keys in files, history, SSH, backups.
+- [[OSCP/04-Linux-Escalation/Container-Escape|Container escape]] — Docker socket / API escape to the host.
 
 ## Tool manuals
 
@@ -72,12 +86,12 @@ Read configuration and application files your account can access. Record owners,
 
 | Finding                    | What must be true                                                                             | Next action                                                                                                 |
 |----------------------------|-----------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
-| Sudo entry                 | Exact permitted executable, arguments, environment, and authentication requirements are known | Inspect its supported behavior and matching [[Linux#Sudo Bypass|sudo notes]]                 |
-| SUID/SGID or capabilities  | Binary behavior can cross the current privilege boundary                                      | Check ownership/version and [[Linux|SUID/capability notes]]                                  |
+| Sudo entry                 | Exact permitted executable, arguments, environment, and authentication requirements are known | Inspect its supported behavior and matching [[OSCP/04-Linux-Escalation/Sudo-Abuse|sudo notes]]                 |
+| SUID/SGID or capabilities  | Binary behavior can cross the current privilege boundary                                      | Check ownership/version and [[OSCP/04-Linux-Escalation/SUID-SGID|SUID/capability notes]]                                  |
 | Cron, timer, or service    | A privileged process actually consumes something you can modify                               | Record schedule, execution user, writable component, and trigger                                            |
 | Local-only listener        | Service is reachable through the foothold and has a useful access path                        | Inspect locally or [[OSCP/07-Pivoting/README|forward the port]]                                             |
 | Credentials or keys        | They belong to a relevant account/service                                                     | Validate narrowly and re-enumerate as that identity                                                         |
-| Container or Docker socket | Container/host boundary and actual permissions are understood                                 | Inspect mounts, groups, socket access, and [[Linux#Docker / Container Escape|container notes]] |
+| Container or Docker socket | Container/host boundary and actual permissions are understood                                 | Inspect mounts, groups, socket access, and [[OSCP/04-Linux-Escalation/Container-Escape|container notes]] |
 | Kernel/package issue       | Exact build and prerequisites match                                                           | Review [[OSCP/Reference/CVE-Reference|CVE notes]] after configuration paths                                 |
 
 Use the [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist|Linux checklist]] for the detailed review. Verify each automated result against the actual configuration and record anything you could not inspect.

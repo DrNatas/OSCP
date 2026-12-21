@@ -32,32 +32,48 @@ tags:
 | Docker/container API or socket | Socket/API is reachable, unauthenticated or authorized, and the host boundary is exposed         |
 | Kernel/package issue           | Exact kernel/package build and exploit prerequisites                                             |
 
-Use [[Linux|Linux reference]] for commands and GTFOBins links. Automated enumeration is a lead generator; verify manually.
+## Technique notes
+
+Each topic below is a self-contained note with the enumeration and exploitation commands for that path. Work the list roughly top to bottom: enumerate first, then the configuration-abuse paths, then the kernel, credential, and container paths.
+
+| Note | Covers |
+|------|--------|
+| [[OSCP/04-Linux-Escalation/Linux-Enumeration\|Linux enumeration]] | First-contact enumeration, LinPEAS/LinEnum, what to triage |
+| [[OSCP/04-Linux-Escalation/Sudo-Abuse\|Sudo abuse]] | `sudo -l`, GTFOBins, LD_PRELOAD / LD_LIBRARY_PATH, `env_keep` |
+| [[OSCP/04-Linux-Escalation/SUID-SGID\|SUID/SGID]] | Finding and abusing SUID/SGID binaries |
+| [[OSCP/04-Linux-Escalation/Capabilities\|Capabilities]] | `getcap` / `capsh`, `cap_setuid` and friends |
+| [[OSCP/04-Linux-Escalation/Cron-and-Timers\|Cron and timers]] | Cron, systemd timers, pspy, wildcard/tar abuse |
+| [[OSCP/04-Linux-Escalation/Writable-Paths-and-PATH\|Writable paths and PATH]] | Writable `/etc/passwd`, PATH hijack, shared-library misconfig, rbash breakouts |
+| [[OSCP/04-Linux-Escalation/Kernel-and-Service-Exploits\|Kernel and root-service exploits]] | Kernel CVEs, root services (MySQL UDF), logrotten |
+| [[OSCP/04-Linux-Escalation/Credential-Hunting\|Credential hunting]] | Passwords and keys in files, history, SSH, backups |
+| [[OSCP/04-Linux-Escalation/Container-Escape\|Container escape]] | Docker socket / API escape to the host |
+
+Automated enumeration is a lead generator; verify every hit by hand before exploiting.
 
 ## Tools
 
-Each tag links to the commands for that tool or to the technique section that drives it. See the [[OSCP/Reference/Tools-Catalog|tool catalog]] for the cross-phase index. Automated enumeration is a lead generator; confirm every hit by hand before exploiting.
+Each tag links to the note that holds the commands for that tool. See the [[OSCP/Reference/Tools-Catalog|tool catalog]] for the cross-phase index.
 
 ### Enumeration
 
-| Tool                    | Use                                                                      | Tag                                                                                                                           |
-|-------------------------|--------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
-| LinPEAS                 | Broad automated privesc enumeration; triages most of the findings below  | [[Linux#Linux Enumeration|#linux-enumeration]] · [PEASS-ng](https://github.com/peass-ng/PEASS-ng)              |
-| linux-exploit-suggester | Match kernel/package build to public local exploits                      | [[Linux#Linux Enumeration|#linux-enumeration]] · [repo](https://github.com/The-Z-Labs/linux-exploit-suggester) |
-| LinEnum                 | Alternative enumeration script                                           | [[Linux#Linux Enumeration|#linux-enumeration]] · [repo](https://github.com/rebootuser/LinEnum)                 |
-| pspy                    | Watch cron/timers and processes without root to spot privileged triggers | [[Linux#Services running as root|#services-running-as-root]] · [repo](https://github.com/DominicBreuker/pspy)  |
-| searchsploit            | Find public exploits for a matched version                               | [[Linux#Linux Enumeration|#linux-enumeration]]                                                                 |
-| Full checklist          | Longer manual command walkthrough                                        | [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist|Linux privesc checklist]]                                                                         |
+| Tool                    | Use                                                                      | Note                                                                                                                           |
+|-------------------------|--------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| LinPEAS                 | Broad automated privesc enumeration; triages most of the findings below  | [[OSCP/04-Linux-Escalation/Linux-Enumeration\|Linux enumeration]] · [PEASS-ng](https://github.com/peass-ng/PEASS-ng)          |
+| linux-exploit-suggester | Match kernel/package build to public local exploits                      | [[OSCP/04-Linux-Escalation/Kernel-and-Service-Exploits\|Kernel exploits]] · [repo](https://github.com/The-Z-Labs/linux-exploit-suggester) |
+| LinEnum                 | Alternative enumeration script                                           | [[OSCP/04-Linux-Escalation/Linux-Enumeration\|Linux enumeration]] · [repo](https://github.com/rebootuser/LinEnum)            |
+| pspy                    | Watch cron/timers and processes without root to spot privileged triggers | [[OSCP/04-Linux-Escalation/Cron-and-Timers\|Cron and timers]] · [repo](https://github.com/DominicBreuker/pspy)               |
+| searchsploit            | Find public exploits for a matched version                               | [[OSCP/04-Linux-Escalation/Kernel-and-Service-Exploits\|Kernel exploits]]                                                     |
+| Full checklist          | Longer manual command walkthrough                                        | [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist\|Linux privesc checklist]]                                                 |
 
 ### Technique-specific
 
-| Tool                      | Use                                                      | Tag                                                                                                                                               |
-|---------------------------|----------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| GTFOBins                  | Abuse sudo entries, SUID/SGID binaries, and capabilities | [[Linux#SUID Abuse|SUID]] · [[Linux#Capabilities|capabilities]] · [gtfobins.github.io](https://gtfobins.github.io/) |
-| getcap / capsh            | Enumerate and read Linux capabilities                    | [[Linux#Capabilities|#capabilities]]                                                                                               |
-| find (SUID/SGID)          | Locate SUID/SGID binaries to abuse                       | [[Linux#SUID Abuse|#suid-abuse]]                                                                                                   |
-| LD_PRELOAD / sudo         | Abuse preserved-env sudo entries                         | [[Linux#Sudo Bypass|#sudo-bypass]]                                                                                                 |
-| Docker / container escape | Break the container boundary via socket/API              | [[Linux#Docker / Container Escape|#docker--container-escape]]                                                                       |
+| Tool                      | Use                                                      | Note                                                                                                                                               |
+|---------------------------|----------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
+| GTFOBins                  | Abuse sudo entries, SUID/SGID binaries, and capabilities | [[OSCP/04-Linux-Escalation/SUID-SGID\|SUID/SGID]] · [[OSCP/04-Linux-Escalation/Capabilities\|capabilities]] · [gtfobins.github.io](https://gtfobins.github.io/) |
+| getcap / capsh            | Enumerate and read Linux capabilities                    | [[OSCP/04-Linux-Escalation/Capabilities\|Capabilities]]                                                                                           |
+| find (SUID/SGID)          | Locate SUID/SGID binaries to abuse                       | [[OSCP/04-Linux-Escalation/SUID-SGID\|SUID/SGID]]                                                                                                 |
+| LD_PRELOAD / sudo         | Abuse preserved-env sudo entries                         | [[OSCP/04-Linux-Escalation/Sudo-Abuse\|Sudo abuse]]                                                                                               |
+| Docker / container escape | Break the container boundary via socket/API              | [[OSCP/04-Linux-Escalation/Container-Escape\|Container escape]]                                                                                   |
 
 ## Linux privilege boundaries
 

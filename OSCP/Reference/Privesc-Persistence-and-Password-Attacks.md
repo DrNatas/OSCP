@@ -25,7 +25,7 @@ references:
 > Study notes (my own words) + CLI breakdowns. Flow: turn a low-priv foothold into admin/SYSTEM, keep access, then harvest and crack credentials. All in-scope/authorized per RoE.
 
 > [!note] Related vault notes
-> - Linux privesc technique: [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation]] · checklist: [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist]] · commands: [[Linux]]
+> - Linux privesc technique: [[OSCP/04-Linux-Escalation/Linux-Privilege-Escalation]] · checklist: [[OSCP/04-Linux-Escalation/Linux-Privesc-Checklist]] · commands: [[OSCP/04-Linux-Escalation/Linux-Enumeration]]
 > - Windows privesc technique: [[OSCP/05-Windows-Escalation/Windows-Privilege-Escalation]] · commands: [[OSCP/Reference/Windows]]
 > - BloodHound / AD: [[OSCP/06-Active-Directory/01-AD-Enumeration]] · [[OSCP/Reference/AD-Tools]]
 > - Persistence: [[Persistence]]

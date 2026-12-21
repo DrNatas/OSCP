@@ -106,7 +106,7 @@ For each lead, record:
 | HTTP/HTTPS, login, API, hidden path, or hostname redirect | [Web discovery and access control](OSCP/03-Initial-Access/Web/02-Web-Discovery-and-Access-Control.md) | [Web reference](OSCP/Reference/Web.md) |
 | Upload, preview, parser, archive, or admin review | [File upload and execution](OSCP/03-Initial-Access/Web/03-File-Upload-and-Execution.md) | [Web reference](OSCP/Reference/Web.md) |
 | SQL behavior or database credentials | [SQL injection attack path](OSCP/03-Initial-Access/Web/01-SQL-Injection-Path.md) | [Database reference](OSCP/Reference/Databases.md) |
-| Linux shell, container, SUID, sudo, cron, or writable service | [Linux privilege escalation](OSCP/04-Linux-Escalation/Linux-Privilege-Escalation.md) | [Linux reference](OSCP/04-Linux-Escalation/Linux.md) |
+| Linux shell, container, SUID, sudo, cron, or writable service | [Linux privilege escalation](OSCP/04-Linux-Escalation/Linux-Privilege-Escalation.md) | [Linux reference](OSCP/04-Linux-Escalation/Linux-Enumeration.md) |
 | Windows shell, service, task, DLL, installer, or token privilege | [Windows privilege escalation](OSCP/05-Windows-Escalation/Windows-Privilege-Escalation.md) | [Windows reference](OSCP/Reference/Windows.md) |
 | Domain account, group, ACL edge, or machine-account permission | [AD identity and ACL abuse](OSCP/06-Active-Directory/02-AD-Identity-and-ACL-Abuse.md) | [Active Directory reference](OSCP/Reference/Active-Directory.md) |
 | SPN, TGT, certificate template, delegation, or time error | [Kerberos, certificates, and delegation](OSCP/06-Active-Directory/03-Kerberos-Certificates-and-Delegation.md) | [Active Directory reference](OSCP/Reference/Active-Directory.md) |
