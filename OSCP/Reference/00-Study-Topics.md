@@ -14,8 +14,8 @@ tags:
 
 ## 03 · Web foundations
 
-- [[OSCP/03-Initial-Access/Web/Web-Applications|Web Applications]] — Core concepts and techniques for web application security testing
-- [[OSCP/03-Initial-Access/Web/Web-Requests|Web Requests]] — Understanding HTTP/HTTPS requests and responses for exploitation
+- [[OSCP/03-Initial-Access/Web-Applications|Web Applications]] — Core concepts and techniques for web application security testing
+- [[OSCP/03-Initial-Access/Web-Requests|Web Requests]] — Understanding HTTP/HTTPS requests and responses for exploitation
 - [[OSCP/03-Initial-Access/Web/File-Upload-Attacks|File Upload Attacks]] — Techniques for exploiting file upload vulnerabilities in web applications
 
 ## 06 · Active Directory
