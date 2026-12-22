@@ -27,6 +27,7 @@ Self-contained notes for a full Windows escalation — commands and prerequisite
 - [[OSCP/05-Windows-Escalation/UAC-Bypass|UAC bypass]] — medium- to high-integrity
 - [[OSCP/05-Windows-Escalation/Credential-Harvesting|Credential harvesting]] — stored creds, hives, LSASS
 - [[OSCP/05-Windows-Escalation/Remote-Access|Remote access and credential reuse]] — RDP/WinRM, runas, pass-the-hash
+- [[OSCP/05-Windows-Escalation/Kerberos TGT|Kerberos TGT acquisition]] — request, cache and use a ticket (`-k`, overpass-the-hash)
 - [[OSCP/05-Windows-Escalation/AV-EDR-Bypass|AV/EDR bypass]] — AMSI, MSBuild, signed LOLBINs
 - [[OSCP/05-Windows-Escalation/SQL-Privilege-Escalation|SQL privilege escalation]] — MSSQL to SYSTEM
 - [[OSCP/05-Windows-Escalation/Service-Control-with-sc|Service control with sc]] · [[OSCP/05-Windows-Escalation/Mapping-Ports-to-Processes|Ports to processes]]
